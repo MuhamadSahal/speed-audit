@@ -347,11 +347,31 @@ svg, img, video {
   color: var(--ink-muted);
 }
 
-/* Pure CSS state-driven waterfall bars (zero inline styles!) */
-.wf-bars {
-  margin-block-start: 0.7rem;
+/* Pure CSS state-driven waterfall bars + 2.5 s CWV threshold marker */
+.wf-scale-wrap {
+  margin-block-start: 0.6rem;
+}
+
+.wf-axis {
   display: grid;
-  gap: 0.5rem;
+  grid-template-columns: 1fr auto;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-block-end: 0.25rem;
+}
+
+.wf-axis-good {
+  display: none;
+}
+
+.wf-bars {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.wf-threshold-line {
+  display: none;
 }
 
 .wf-row {
@@ -467,6 +487,45 @@ svg, img, video {
 
 /* Container-driven expansion inside .stage */
 @container stage (inline-size >= 42rem) {
+  .wf-axis {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr) 7.5rem;
+    gap: 0.75rem;
+    position: relative;
+  }
+
+  .wf-axis span:first-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .wf-axis span.wf-axis-good {
+    display: block;
+    position: absolute;
+    inset-inline-start: calc(11.5rem + 0.75rem + (100% - 11.5rem - 7.5rem - 1.5rem) * 0.543);
+    transform: translateX(-50%);
+    color: var(--ok-ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .wf-axis span:last-child {
+    grid-column: 2;
+    justify-self: end;
+    position: absolute;
+    inset-inline-end: calc(7.5rem + 0.75rem);
+  }
+
+  .wf-threshold-line {
+    display: block;
+    position: absolute;
+    inset-block: -0.15rem;
+    inset-inline-start: calc(11.5rem + 0.75rem + (100% - 11.5rem - 7.5rem - 1.5rem) * 0.543);
+    border-inline-start: 1.5px dashed rgba(94, 234, 212, 0.65);
+    pointer-events: none;
+    z-index: 2;
+  }
+
   .wf-row {
     grid-template-columns: 11.5rem minmax(0, 1fr) 7.5rem;
     gap: 0.75rem;
@@ -510,23 +569,41 @@ svg, img, video {
   color: var(--muted);
 }
 
-/* Responsive auto-fit grids */
+/* Responsive auto-fit grids with subgrid row alignment */
 .deliverables-grid,
 .findings-grid {
   margin-block-start: 2.25rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: 2rem;
-}
-
-.deliverable,
-.finding {
-  padding-block-start: 1.25rem;
-  border-block-start: 2px solid var(--text);
+  gap: 1.5rem;
 }
 
 .finding {
-  border-block-start-color: var(--border);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: 0.6rem;
+}
+
+.icon-box {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-sm);
+  background: #e3ecfb;
+  color: var(--accent);
+}
+
+.deliverable {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
 }
 
 .deliverable h3,
@@ -539,9 +616,13 @@ svg, img, video {
 
 .deliverable p,
 .finding p {
-  margin: 0.65rem 0 0;
+  margin: 0;
   font-size: var(--text-body);
   color: var(--muted);
+}
+
+.deliverable p {
+  margin-block-start: 0.65rem;
 }
 
 .steps-list {
@@ -554,10 +635,23 @@ svg, img, video {
 }
 
 .step-item {
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.65rem;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  margin-block-end: 0.85rem;
+  border-radius: 999px;
+  background: var(--surface-ink);
+  color: var(--ink-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
 }
 
 .step-item h3 {
@@ -613,6 +707,14 @@ svg, img, video {
   color: var(--ink-text);
   border-radius: var(--radius-md);
   padding: clamp(1.75rem, 3vw, 2.35rem);
+  box-shadow: 0 24px 54px -26px rgba(11, 21, 38, 0.45);
+}
+
+.price-anchor {
+  margin: 0 0 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--ok-ink);
+  font-weight: 600;
 }
 
 .price-amount {
@@ -623,14 +725,21 @@ svg, img, video {
   letter-spacing: -0.03em;
 }
 
+.price-unit {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0;
+}
+
 .price-sub {
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
   font-size: var(--text-sm);
   color: var(--ink-muted);
 }
 
 .price-panel .btn-primary {
-  margin-block-start: 1.5rem;
+  margin-block-start: 1.4rem;
   inline-size: 100%;
   background: #ffffff;
   color: var(--surface-ink);
@@ -645,29 +754,38 @@ svg, img, video {
 }
 
 .copy-row {
-  margin-block-start: 0.85rem;
+  margin-block-start: 1.25rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ink-border);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  align-items: flex-start;
+  gap: 0.25rem;
 }
 
-.btn-copy {
+.copy-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.btn-copy-link {
   min-block-size: var(--target-size);
-  padding: 0.5rem 0.9rem;
+  padding: 0;
   background: transparent;
   color: var(--ink-text);
-  border: 1px solid rgba(244, 247, 251, 0.35);
-  border-radius: var(--radius-sm);
+  border: 0;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
-  transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+  transition: color 160ms var(--ease);
 }
 
-.btn-copy:hover {
-  border-color: #f4f7fb;
-  background: rgba(244, 247, 251, 0.08);
+.btn-copy-link:hover {
+  color: var(--ok-ink);
 }
 
 .copy-status {
@@ -677,20 +795,26 @@ svg, img, video {
   color: var(--ok-ink);
 }
 
-.guarantee-line {
-  margin: 0.9rem 0 0;
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
+/* 2-column balanced FAQ layout on desktop */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 3.5rem;
+  align-items: start;
 }
 
-.guarantee-line a {
-  color: var(--ink-text);
-  text-underline-offset: 3px;
+@media (min-width: 56em) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  }
 }
 
-/* Native accessible accordion with leading rotated chevron + smooth ::details-content */
+.faq-sample-link {
+  margin-block-start: 0.75rem;
+}
+
 .faq-list {
-  margin-block-start: 1.75rem;
+  margin-block-start: 0;
   max-inline-size: 72ch;
 }
 

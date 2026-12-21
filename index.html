@@ -8,7 +8,7 @@
   <meta name="description" content="Fix slow mobile LCP, layout shifts, and WCAG 2.1 AA accessibility gaps in 24 hours. Flat $99 audit of up to 3 pages with copy-paste fixes or a GitHub Pull Request.">
   <meta name="theme-color" content="#0b1526">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
@@ -19,8 +19,8 @@
   <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
   <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
 
-  <link rel="stylesheet" href="styles.css?v=1">
-  <script src="app.js?v=1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -60,9 +60,9 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#findings" class="nav-hide-sm">What we catch</a>
-        <a href="#deliverables" class="nav-hide-sm">What you get</a>
+        <a href="#deliverables" class="nav-hide-sm">Deliverables</a>
         <a href="#faq">FAQ</a>
-        <a href="#book" class="nav-cta">Book $99</a>
+        <a href="#book" class="nav-cta">Get started</a>
       </nav>
     </div>
   </header>
@@ -72,10 +72,10 @@
       <div class="container">
         <h1 id="hero-heading" class="hero-title" tabindex="-1">Faster mobile load. Zero accessibility blockers.</h1>
         <p class="hero-copy">
-          24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages, delivered with code fixes or a GitHub PR for $99 flat.
+          24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages, delivered with exact code fixes or a direct GitHub PR.
         </p>
         <div class="hero-actions">
-          <a href="#book" class="btn-primary">Book the $99 audit</a>
+          <a href="#book" class="btn-primary">Book your audit</a>
           <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report</a>
         </div>
 
@@ -95,26 +95,34 @@
             <div id="wf-panel" role="tabpanel" aria-labelledby="tab-before">
               <p id="wf-caption" class="wf-caption">Illustrative unoptimized SaaS hero: lazy-loaded PNG, blocking scripts, missing dimensions.</p>
 
-              <div class="wf-bars">
-                <div id="wf-row-ttfb" class="wf-row">
-                  <span class="wf-label">TTFB</span>
-                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                  <span class="wf-meta"><span class="wf-val">620 ms</span><span class="wf-share">13%</span></span>
+              <div class="wf-scale-wrap">
+                <div class="wf-axis" aria-hidden="true">
+                  <span>0 s</span>
+                  <span class="wf-axis-good">2.5 s Google Good limit</span>
+                  <span>4.6 s</span>
                 </div>
-                <div id="wf-row-delay" class="wf-row">
-                  <span class="wf-label">Resource load delay</span>
-                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                  <span class="wf-meta"><span class="wf-val">1,420 ms</span><span class="wf-share">31%</span></span>
-                </div>
-                <div id="wf-row-load" class="wf-row">
-                  <span class="wf-label">Download duration</span>
-                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                  <span class="wf-meta"><span class="wf-val">1,680 ms</span><span class="wf-share">37%</span></span>
-                </div>
-                <div id="wf-row-render" class="wf-row">
-                  <span class="wf-label">Element render delay</span>
-                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                  <span class="wf-meta"><span class="wf-val">880 ms</span><span class="wf-share">19%</span></span>
+                <div class="wf-bars">
+                  <div class="wf-threshold-line" aria-hidden="true"></div>
+                  <div id="wf-row-ttfb" class="wf-row">
+                    <span class="wf-label">TTFB</span>
+                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                    <span class="wf-meta"><span class="wf-val">620 ms</span><span class="wf-share">13%</span></span>
+                  </div>
+                  <div id="wf-row-delay" class="wf-row">
+                    <span class="wf-label">Resource load delay</span>
+                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                    <span class="wf-meta"><span class="wf-val">1,420 ms</span><span class="wf-share">31%</span></span>
+                  </div>
+                  <div id="wf-row-load" class="wf-row">
+                    <span class="wf-label">Download duration</span>
+                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                    <span class="wf-meta"><span class="wf-val">1,680 ms</span><span class="wf-share">37%</span></span>
+                  </div>
+                  <div id="wf-row-render" class="wf-row">
+                    <span class="wf-label">Element render delay</span>
+                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                    <span class="wf-meta"><span class="wf-val">880 ms</span><span class="wf-share">19%</span></span>
+                  </div>
                 </div>
               </div>
 
@@ -154,37 +162,55 @@
 
         <div class="findings-grid">
           <article class="finding">
-            <h3>Oversized and lazy-loaded hero images</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <h3>Oversized hero images</h3>
             <p>
               Small header marks requesting 3840px variants, or above-the-fold hero images set to lazy load without priority hints, stalling mobile paint.
             </p>
           </article>
           <article class="finding">
-            <h3>Broken prefetches and aborted assets</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <h3>Broken prefetches</h3>
             <p>
               Navigation links triggering silent 404 prefetches, unpostered hero videos blocking load, and aborted third-party requests slowing startup.
             </p>
           </article>
           <article class="finding">
-            <h3>Mobile clipping and hidden controls</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <h3>Mobile clipping defects</h3>
             <p>
               Sticky bottom bars covering interactive demo buttons, clipped code blocks on narrow laptops, and blank form selects failing silently.
             </p>
           </article>
           <article class="finding">
-            <h3>Empty headings and broken landmarks</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg>
+            </span>
+            <h3>Broken heading hierarchy</h3>
             <p>
-              Missing main regions, empty H1 elements, or heading hierarchies skipping directly from H1 to H3 and breaking screen-reader navigation.
+              Missing main regions, empty H1 elements, or heading levels skipping directly from H1 to H3 and breaking screen-reader navigation.
             </p>
           </article>
           <article class="finding">
-            <h3>Orphaned inputs and icon-only buttons</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+            </span>
+            <h3>Unlabeled inputs and buttons</h3>
             <p>
               Newsletter and signup inputs using placeholder text without labels, plus SVG-only buttons and social links lacking accessible names.
             </p>
           </article>
           <article class="finding">
-            <h3>Render-blocking CSS and missing dimensions</h3>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <h3>Blocking CSS and shifts</h3>
             <p>
               Multiple unmerged head stylesheets, synchronous scripts, and images lacking explicit width and height attributes that cause layout shifts.
             </p>
@@ -224,18 +250,21 @@
         <h2 class="section-heading">From slow landing page to shipped patches in 24 hours.</h2>
         <ol class="steps-list">
           <li class="step-item">
+            <span class="step-num" aria-hidden="true">1</span>
             <h3>Send your URLs</h3>
             <p>
-              Pay $99 flat via PayPal and paste up to 3 URLs in the checkout note, or email them to <a class="inline-link" href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>.
+              Pay flat via PayPal and paste up to 3 URLs in the checkout note, or email them to <a class="inline-link" href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>.
             </p>
           </li>
           <li class="step-item">
+            <span class="step-num" aria-hidden="true">2</span>
             <h3>Technical audit</h3>
             <p>
               We trace load timing, inspect responsive layouts on desktop and mobile, and check accessibility barriers across every audited page.
             </p>
           </li>
           <li class="step-item">
+            <span class="step-num" aria-hidden="true">3</span>
             <h3>Patches and re-check</h3>
             <p>
               Apply the copy-paste snippets (or merge our PR), reply once live, and receive a complimentary verification pass confirming every fix.
@@ -263,24 +292,29 @@
           </div>
 
           <aside class="price-panel" aria-label="Audit pricing and checkout">
-            <p class="price-amount">$99</p>
-            <p class="price-sub">One-time flat fee via PayPal. Delivered within 24 hours.</p>
+            <p class="price-anchor">Typical audits cost $500 to $2,000+</p>
+            <p class="price-amount">$99 <span class="price-unit">flat</span></p>
+            <p class="price-sub">Up to 3 pages delivered in 24 hours. Full 100% refund if we do not find at least 3 high-impact fixes.</p>
             <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal</a>
             <div class="copy-row">
-              <button id="copy-email-btn" type="button" class="btn-copy" data-email="sahalannabil2525@gmail.com">Copy email address</button>
+              <p class="copy-hint">Want a free 2-minute sanity check first?</p>
+              <button id="copy-email-btn" type="button" class="btn-copy-link" data-email="sahalannabil2525@gmail.com">Copy email address</button>
               <output id="copy-email-status" class="copy-status" aria-live="polite"></output>
             </div>
-            <p class="guarantee-line">
-              Add your URL in the PayPal note or email <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>. Want a quick sanity check before paying? Send your link first. Full 100% refund if fewer than 3 high-impact fixes are found.
-            </p>
           </aside>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
-      <div class="container">
-        <h2 id="faq-heading" class="section-heading">Common questions</h2>
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <h2 id="faq-heading" class="section-heading">Common questions</h2>
+          <p class="section-intro">
+            Clear answers before you send a URL. Inspect a complete deliverable first to see the exact depth you receive.
+          </p>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc</a>
+        </div>
         <div class="faq-list">
           <details class="faq-item" name="faq">
             <summary>Which tech stacks do you support?</summary>
