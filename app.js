@@ -466,7 +466,7 @@
         const domReady = nav ? Math.round(nav.domContentLoadedEventEnd - nav.startTime) : 0;
         const totalKB = nav && nav.transferSize ? ((nav.transferSize + resources.reduce((a, b) => a + (b.transferSize || 0), 0)) / 1024).toFixed(1) : "cached";
         const nodes = document.querySelectorAll("*").length;
-        const scripts = document.scripts.length;
+        const scripts = Array.from(document.scripts).filter((s) => s.type !== "application/ld+json").length;
 
         auditOut.textContent =
           "LIVE SELF-AUDIT // " + location.hostname + "\n" +
