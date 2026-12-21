@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090A0D">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild3">
+  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild4">
   <link rel="manifest" href="manifest.webmanifest">
 
   <meta property="og:type" content="website">
@@ -25,8 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=wild3">
-  <script src="app.js?v=wild3b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=wild4">
+  <script src="sound.js?v=wild4" defer></script>
+  <script src="pet.js?v=wild4" defer></script>
+  <script src="app.js?v=wild4" defer></script>
 
   <script type="application/ld+json">
   {
@@ -143,7 +145,7 @@
               <div class="rack-header">
                 <span>BREAKERS // 4 MODULES</span>
                 <div class="rack-controls">
-                  <button id="btn-sound" type="button" class="hw-mini-btn" aria-pressed="false">SFX: OFF</button>
+                  <button id="btn-sound" type="button" class="hw-mini-btn" aria-pressed="false"><span id="sfx-eq" class="sfx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sfx-label">SFX: OFF</span></button>
                   <button id="btn-master" type="button" class="hw-mini-btn is-master" aria-pressed="false">Fix all</button>
                 </div>
               </div>
@@ -501,7 +503,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>SPEEDFIX // LAB by Sahal · Built zero-framework · Press ⌘K to self-audit this page.</p>
+      <p>SPEEDFIX // LAB by Sahal · Built zero-framework · Press ⌘K to self-audit this page. Tap BYTE to say hi.</p>
       <div class="footer-links">
         <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report <span class="sr-only">(opens in new tab)</span></a>
         <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in new tab)</span></a>
@@ -509,6 +511,17 @@
       </div>
     </div>
   </footer>
+
+  <!-- BYTE: interactive 16x16 pixel speed pup -->
+  <div id="pet" class="pet" data-state="hidden" data-visible="false">
+    <div id="pet-bubble" class="pet-bubble" aria-hidden="true"></div>
+    <button id="pet-btn" type="button" class="pet-btn" aria-label="BYTE, the pixel speed pup. Pet me.">
+      <canvas id="pet-canvas" class="pet-canvas" width="16" height="16"></canvas>
+    </button>
+    <span class="pet-shadow" aria-hidden="true"></span>
+  </div>
+  <button id="pet-ball" type="button" class="pet-ball" aria-label="Throw the ball for BYTE" hidden></button>
+  <div id="pet-fx" class="pet-fx" aria-hidden="true"></div>
 
   <!-- Native Command Palette (<dialog>) -->
   <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-label="Command Console">
@@ -542,6 +555,22 @@
       <button id="cmd-copy-email" type="button" class="cmd-item">
         <span>&gt; Copy email (sahalannabil2525@gmail.com)</span>
         <span>COPY</span>
+      </button>
+      <button id="cmd-sound" type="button" class="cmd-item">
+        <span>&gt; Toggle sound + melody</span>
+        <span>AUDIO</span>
+      </button>
+      <button id="cmd-pad" type="button" class="cmd-item">
+        <span>&gt; Toggle breathing ambient pad</span>
+        <span>AUDIO</span>
+      </button>
+      <button id="cmd-pet" type="button" class="cmd-item">
+        <span>&gt; Wake / hide BYTE the pixel pup</span>
+        <span>PET</span>
+      </button>
+      <button id="cmd-fetch" type="button" class="cmd-item">
+        <span>&gt; Play fetch with BYTE</span>
+        <span>PET</span>
       </button>
     </div>
     <pre id="self-audit-out" class="self-audit-out" hidden></pre>

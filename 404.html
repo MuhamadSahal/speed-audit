@@ -194,11 +194,18 @@
       color: var(--orange-ink);
     }
 
+    .scope-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
     .scope-frame {
       position: relative;
       background: var(--obs-0);
       border: 1px solid var(--obs-line);
-      padding: 0.65rem 0.9rem;
+      padding: 0.6rem 0.85rem;
       overflow: hidden;
     }
 
@@ -206,7 +213,50 @@
       display: block;
       inline-size: 100%;
       block-size: auto;
-      max-block-size: 86px;
+      max-block-size: 72px;
+    }
+
+    .mini-pet-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 0.35rem;
+    }
+
+    .mini-pet-btn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+      inline-size: 72px;
+      block-size: 72px;
+    }
+
+    .mini-pet-canvas {
+      display: block;
+      inline-size: 72px;
+      block-size: 72px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 0 1px rgba(243, 241, 236, 0.55)) drop-shadow(0 3px 0 rgba(0, 0, 0, 0.4));
+    }
+
+    .mini-bubble {
+      padding: 0.25rem 0.45rem;
+      background: #f2efe9;
+      color: #090a0d;
+      border: 2px solid #090a0d;
+      box-shadow: 2px 2px 0 var(--orange);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 40em) {
+      .scope-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .flatline-trace {
@@ -369,15 +419,23 @@
             <h1 id="err-title">Dead route.<br><span class="accent">Caught live.</span></h1>
           </div>
 
-          <div class="scope-frame" aria-hidden="true">
-            <svg class="scope-svg" viewBox="0 0 620 90" fill="none">
-              <path d="M0 45 H620" stroke="#252935" stroke-width="1" stroke-dasharray="4 6"/>
-              <path d="M0 22 H620 M0 68 H620" stroke="#181b24" stroke-width="1"/>
-              <path class="flatline-trace" d="M0 45 H170 L188 18 L204 72 L222 14 L240 44 H620" stroke="#FF4D5A" stroke-width="2.5" stroke-linejoin="bevel"/>
-              <circle class="blip-dot" cx="240" cy="44" r="5" fill="#FF4D5A"/>
-              <rect x="444" y="12" width="160" height="22" fill="#230f12" stroke="#FF4D5A" stroke-width="1"/>
-              <text x="524" y="27" text-anchor="middle" fill="#ff8e96" font-family="monospace" font-size="11">SIGNAL // FLATLINE</text>
-            </svg>
+          <div class="scope-row">
+            <div class="scope-frame" aria-hidden="true">
+              <svg class="scope-svg" viewBox="0 0 620 90" fill="none">
+                <path d="M0 45 H620" stroke="#252935" stroke-width="1" stroke-dasharray="4 6"/>
+                <path d="M0 22 H620 M0 68 H620" stroke="#181b24" stroke-width="1"/>
+                <path class="flatline-trace" d="M0 45 H170 L188 18 L204 72 L222 14 L240 44 H620" stroke="#FF4D5A" stroke-width="2.5" stroke-linejoin="bevel"/>
+                <circle class="blip-dot" cx="240" cy="44" r="5" fill="#FF4D5A"/>
+                <rect x="444" y="12" width="160" height="22" fill="#230f12" stroke="#FF4D5A" stroke-width="1"/>
+                <text x="524" y="27" text-anchor="middle" fill="#ff8e96" font-family="monospace" font-size="11">SIGNAL // FLATLINE</text>
+              </svg>
+            </div>
+            <div class="mini-pet-wrap">
+              <div id="mini-bubble" class="mini-bubble">this page ran away... 🐾</div>
+              <button id="mini-pet-btn" type="button" class="mini-pet-btn" aria-label="Pet BYTE">
+                <canvas id="mini-pet" class="mini-pet-canvas" width="16" height="16"></canvas>
+              </button>
+            </div>
           </div>
 
           <div class="diag-box" role="status">
@@ -421,6 +479,96 @@
       const base = isProjectPath ? "/speed-audit/" : "/";
       document.querySelectorAll("a[data-home]").forEach((a) => a.setAttribute("href", base));
       document.querySelectorAll("a[data-book]").forEach((a) => a.setAttribute("href", base + "#book"));
+
+      // Mini static BYTE (blink eyes, click for happy eyes + Web Audio yip)
+      const PAL = { ".": null, k: "#1A0E08", o: "#FF6320", d: "#B83400", w: "#FFFFFF", n: "#090A0D", c: "#F2EFE9", p: "#FF8E96", m: "#00E599" };
+      const ROWS = [
+        ".... .... .... ....",
+        "..kk .... .... kk..",
+        ".kdd k... ...k ddk.",
+        ".kdd okkk kkko ddk.",
+        ".koo oooo oooo ook.",
+        "kooo oooo oooo oook",
+        "koow nooo ooow nook",
+        "koon nooo ooon nook",
+        "kpoo occn ncco oopk",
+        ".koo occc ccco ook.",
+        "..kd dddm mddd dk..",
+        "..ko cccc cccc ok..",
+        "..ko occc ccco ok..",
+        "..ko oooo oooo ok..",
+        "..ko ok.. ..ko ok..",
+        "..kk kk.. ..kk kk.."
+      ];
+      const c = document.getElementById("mini-pet");
+      const btn = document.getElementById("mini-pet-btn");
+      const bub = document.getElementById("mini-bubble");
+      function drawMini(happy) {
+        if (!c) return;
+        const g = c.getContext("2d");
+        const r = ROWS.slice();
+        if (happy) {
+          r[6] = "kooo nooo ooon oook";
+          r[7] = "koon onoo oono nook";
+          r[9] = ".koo occp pcco ook.";
+        } else {
+          r[6] = "kooo oooo oooo oook";
+        }
+        g.clearRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y++) {
+          const s = r[y].replace(/ /g, "");
+          for (let x = 0; x < 16; x++) {
+            const col = PAL[s[x]];
+            if (col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+          }
+        }
+      }
+      drawMini(false);
+      let ac = null;
+      if (btn) {
+        btn.addEventListener("click", () => {
+          drawMini(true);
+          if (bub) bub.textContent = "yip! take me home ♥";
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) {
+              if (!ac) ac = new AC();
+              if (ac.state === "suspended") ac.resume().catch(() => {});
+              const t = ac.currentTime;
+              const osc = ac.createOscillator();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(900, t);
+              osc.frequency.linearRampToValueAtTime(1650, t + 0.045);
+              osc.frequency.linearRampToValueAtTime(1150, t + 0.11);
+              const vib = ac.createOscillator();
+              const vg = ac.createGain();
+              vib.frequency.value = 32;
+              vg.gain.value = 40;
+              vib.connect(vg);
+              vg.connect(osc.frequency);
+              const bp = ac.createBiquadFilter();
+              bp.type = "bandpass";
+              bp.frequency.value = 1800;
+              bp.Q.value = 3;
+              const env = ac.createGain();
+              env.gain.setValueAtTime(0.0001, t);
+              env.gain.linearRampToValueAtTime(0.07, t + 0.004);
+              env.gain.exponentialRampToValueAtTime(0.0001, t + 0.134);
+              osc.connect(bp);
+              bp.connect(env);
+              env.connect(ac.destination);
+              vib.start(t);
+              osc.start(t);
+              vib.stop(t + 0.18);
+              osc.stop(t + 0.18);
+            }
+          } catch { /* noop */ }
+          setTimeout(() => {
+            drawMini(false);
+            if (bub) bub.textContent = "this page ran away... 🐾";
+          }, 1800);
+        });
+      }
     })();
   </script>
 </body>

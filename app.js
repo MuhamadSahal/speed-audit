@@ -7,29 +7,9 @@
     sw4: false  // WCAG contrast, labels & focus rings
   };
 
-  let soundEnabled = false;
-  let audioCtx = null;
-
-  function playClick(high = true) {
-    if (!soundEnabled) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.value = high ? 620 : 280;
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.028);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.03);
-    } catch {
-      // Audio unavailable; fail silently
-    }
-  }
+  const emit = (type, detail = {}) => {
+    document.dispatchEvent(new CustomEvent("speedfix:" + type, { detail }));
+  };
 
   const lcpEl = document.getElementById("lcp-readout");
   const statusEl = document.getElementById("lcp-status");
@@ -44,6 +24,7 @@
   const patchCode = document.getElementById("patch-code");
   const masterBtn = document.getElementById("btn-master");
   const soundBtn = document.getElementById("btn-sound");
+  const sfxLabel = document.getElementById("sfx-label");
   const faviconEl = document.getElementById("dynamic-favicon");
   const sparkWrap = document.getElementById("lcp-sparks");
   const calibRing = document.getElementById("calib-ring");
@@ -170,6 +151,7 @@
 
     if (allOn && !wasAllOn && announce) {
       fireSparkBurst();
+      emit("allfixed");
     }
     wasAllOn = allOn;
 
@@ -263,12 +245,13 @@
     }
   }
 
-  breakers.forEach((btn) => {
+  breakers.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.sw;
       state[key] = !state[key];
-      playClick(state[key]);
+      const count = Object.values(state).filter(Boolean).length;
       updateUI(true);
+      emit("breaker", { index: idx, on: state[key], count });
     });
   });
 
@@ -276,19 +259,26 @@
     masterBtn.addEventListener("click", () => {
       const target = !(state.sw1 && state.sw2 && state.sw3 && state.sw4);
       state.sw1 = state.sw2 = state.sw3 = state.sw4 = target;
-      playClick(target);
       updateUI(true);
+      if (!target) emit("reset");
     });
+  }
+
+  function syncSoundButton(on) {
+    if (soundBtn) soundBtn.setAttribute("aria-pressed", String(on));
+    if (sfxLabel) sfxLabel.textContent = on ? "SFX: ON" : "SFX: OFF";
   }
 
   if (soundBtn) {
     soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-      soundBtn.textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
-      if (soundEnabled) playClick(true);
+      window.SFX?.toggle();
     });
   }
+
+  document.addEventListener("speedfix:sfx", (e) => {
+    syncSoundButton(Boolean(e.detail?.on));
+  });
+  syncSoundButton(Boolean(window.SFX?.isOn()));
 
   // Spotlight cursor tracking (skipped for reduced motion)
   if (!reduceMotion) {
@@ -367,6 +357,26 @@
       });
     });
 
+    // 3D perspective tilt + parallax on the main hardware console
+    const consoleWrap = document.querySelector(".console-wrap");
+    const consoleBox = document.querySelector(".console");
+    if (consoleWrap && consoleBox) {
+      consoleBox.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = consoleBox.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rotY = (px - 0.5) * 5;
+        const rotX = (0.5 - py) * 4;
+        consoleWrap.style.setProperty("--cy", rotY.toFixed(2) + "deg");
+        consoleWrap.style.setProperty("--cx", rotX.toFixed(2) + "deg");
+      });
+      consoleBox.addEventListener("pointerleave", () => {
+        consoleWrap.style.setProperty("--cx", "0deg");
+        consoleWrap.style.setProperty("--cy", "0deg");
+      });
+    }
+
     // 3D perspective tilt + specular glint on the $99 Calibration Ticket
     const ticket = document.getElementById("ticket-card");
     if (ticket) {
@@ -418,10 +428,17 @@
   const auditOut = document.getElementById("self-audit-out");
   const fixAllCmd = document.getElementById("cmd-fix-all");
   const copyEmailCmd = document.getElementById("cmd-copy-email");
+  const soundCmd = document.getElementById("cmd-sound");
+  const padCmd = document.getElementById("cmd-pad");
+  const petCmd = document.getElementById("cmd-pet");
+  const fetchCmd = document.getElementById("cmd-fetch");
 
   function openPalette() {
     if (!dialog) return;
-    if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    if (typeof dialog.showModal === "function" && !dialog.open) {
+      dialog.showModal();
+      emit("palette-open");
+    }
   }
 
   function closePalette() {
@@ -433,6 +450,9 @@
   if (dialog) {
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) closePalette();
+    });
+    dialog.addEventListener("close", () => {
+      emit("palette-close");
     });
   }
 
@@ -449,7 +469,6 @@
       auditBtn.classList.add("is-spinning");
       auditOut.hidden = false;
       auditOut.textContent = "SAMPLING PERFORMANCE ENTRIES...";
-      playClick(false);
 
       setTimeout(() => {
         auditBtn.classList.remove("is-spinning");
@@ -479,7 +498,7 @@
           "3rd-Party Trackers: " + extHosts.size + "\n" +
           "Service Worker:     " + (navigator.serviceWorker?.controller ? "ACTIVE" : "REGISTERED") + "\n" +
           "Status:             VERIFIED CLEAN";
-        playClick(true);
+        emit("audit");
       }, reduceMotion ? 0 : 300);
     });
   }
@@ -497,6 +516,7 @@
     const email = "sahalannabil2525@gmail.com";
     try {
       await navigator.clipboard.writeText(email);
+      emit("copy");
       if (statusNode) statusNode.textContent = "Copied " + email + " to clipboard.";
       if (triggerBtn) {
         triggerBtn.textContent = "Email copied";
@@ -517,6 +537,37 @@
         auditOut.hidden = false;
         auditOut.textContent = "Copied sahalannabil2525@gmail.com to clipboard.";
       }
+    });
+  }
+  if (soundCmd) {
+    soundCmd.addEventListener("click", () => {
+      window.SFX?.toggle();
+      if (auditOut) {
+        auditOut.hidden = false;
+        auditOut.textContent = "Audio synthesizer: " + (window.SFX?.isOn() ? "ON (C Lydian)" : "OFF");
+      }
+    });
+  }
+  if (padCmd) {
+    padCmd.addEventListener("click", () => {
+      const next = !(window.SFX?.isPadOn?.() ?? true);
+      window.SFX?.setPad(next);
+      if (auditOut) {
+        auditOut.hidden = false;
+        auditOut.textContent = "Breathing ambient pad: " + (next ? "ON" : "OFF");
+      }
+    });
+  }
+  if (petCmd) {
+    petCmd.addEventListener("click", () => {
+      window.BYTE?.toggle();
+      closePalette();
+    });
+  }
+  if (fetchCmd) {
+    fetchCmd.addEventListener("click", () => {
+      window.BYTE?.play();
+      closePalette();
     });
   }
 
