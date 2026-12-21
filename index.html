@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b1526">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
@@ -20,8 +20,8 @@
   <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
   <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
 
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="app.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -63,7 +63,7 @@
             "name": "What happens right after I pay on PayPal?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Send your up to 3 page URLs in the PayPal note (or reply to sahalannabil2525@gmail.com). Your 24-hour clock begins when the URLs arrive, and you receive your completed Google Doc link by email."
+              "text": "Send up to 3 page URLs in the PayPal note or email sahalannabil2525@gmail.com. Your 24-hour clock starts when the URLs arrive, and your completed Google Doc report arrives by email."
             }
           },
           {
@@ -79,7 +79,7 @@
             "name": "How does the 100% guarantee work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If we cannot find at least 3 concrete, high-impact improvements across speed and accessibility, reply to the delivery email and we refund your $99 PayPal payment in full."
+              "text": "If we do not uncover at least 3 high-impact fixes (a measurable LCP, CLS, or INP bottleneck, broken network request, or WCAG 2.1 A/AA blocker), reply to the delivery email for a full $99 PayPal refund."
             }
           }
         ]
@@ -102,7 +102,7 @@
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#findings" class="nav-hide-sm">What we catch</a>
-        <a href="#deliverables" class="nav-hide-sm">Deliverables</a>
+        <a href="#deliverables">Included</a>
         <a href="#faq">FAQ</a>
         <a href="#book" class="nav-cta">Get started</a>
       </nav>
@@ -213,7 +213,7 @@
             </span>
             <h3>Oversized hero images</h3>
             <p>
-              Small header marks requesting 3840px variants, or above-the-fold hero images set to lazy load without priority hints, stalling mobile paint.
+              Uncompressed hero assets, mismatched responsive image sizes, or above-the-fold images set to lazy load without priority hints.
             </p>
           </article>
           <article class="finding">
@@ -222,16 +222,16 @@
             </span>
             <h3>Broken prefetches</h3>
             <p>
-              Navigation links triggering silent 404 prefetches, unpostered hero videos blocking load, and aborted third-party requests slowing startup.
+              Navigation links triggering silent 404 prefetches, unpostered hero videos delaying first frame, and aborted third-party requests.
             </p>
           </article>
           <article class="finding">
             <span class="icon-box" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
             </span>
-            <h3>Mobile clipping defects</h3>
+            <h3>Mobile layout overlaps</h3>
             <p>
-              Sticky bottom bars covering interactive demo buttons, clipped code blocks on narrow laptops, and blank form selects failing silently.
+              Sticky bars covering interactive controls, horizontal overflow on narrow screens, and clipped code or form elements.
             </p>
           </article>
           <article class="finding">
@@ -240,7 +240,7 @@
             </span>
             <h3>Broken heading hierarchy</h3>
             <p>
-              Missing main regions, empty H1 elements, or heading levels skipping directly from H1 to H3 and breaking screen-reader navigation.
+              Missing main landmarks, empty H1 elements, or heading levels skipping directly from H1 to H3 and breaking screen-reader navigation.
             </p>
           </article>
           <article class="finding">
@@ -249,7 +249,7 @@
             </span>
             <h3>Unlabeled inputs and buttons</h3>
             <p>
-              Newsletter and signup inputs using placeholder text without labels, plus SVG-only buttons and social links lacking accessible names.
+              Signup and newsletter inputs using placeholder text without labels, plus icon-only buttons and links lacking accessible names.
             </p>
           </article>
           <article class="finding">
@@ -258,7 +258,7 @@
             </span>
             <h3>Blocking CSS and shifts</h3>
             <p>
-              Multiple unmerged head stylesheets, synchronous scripts, and images lacking explicit width and height attributes that cause layout shifts.
+              Render-blocking head stylesheets, synchronous scripts, and images lacking explicit width and height attributes that cause layout shifts.
             </p>
           </article>
         </div>
@@ -276,7 +276,7 @@
             </p>
           </article>
           <article class="deliverable">
-            <h3>WCAG 2.1 AA scan across 3 templates</h3>
+            <h3>WCAG 2.1 AA scan across 3 pages</h3>
             <p>
               Checks contrast ratios, keyboard focus visibility, tap target sizing, semantic landmarks, form labels, and image alt coverage on desktop and mobile.
             </p>
@@ -284,7 +284,7 @@
           <article class="deliverable">
             <h3>Google Doc report or GitHub PR</h3>
             <p>
-              Receive a clean, prioritized Google Doc with copy-paste HTML, CSS, and JS patches. For GitHub-hosted sites, we can submit a clean PR directly.
+              Receive a prioritized Google Doc with ready-to-apply patches for your stack. If your repository is on GitHub, we can submit a clean PR directly.
             </p>
           </article>
         </div>
@@ -299,7 +299,7 @@
             <span class="step-num" aria-hidden="true">1</span>
             <h3>Send your URLs</h3>
             <p>
-              Pay flat via PayPal and paste up to 3 URLs in the checkout note, or email them to <a class="inline-link" href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>.
+              Pay $99 flat via PayPal and paste up to 3 URLs in the checkout note, or email them to <a class="inline-link" href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>.
             </p>
           </li>
           <li class="step-item">
@@ -313,7 +313,7 @@
             <span class="step-num" aria-hidden="true">3</span>
             <h3>Patches and re-check</h3>
             <p>
-              Apply the copy-paste snippets (or merge our PR), reply once live, and receive a complimentary verification pass confirming every fix.
+              Ship the fixes (or merge our PR), reply once live, and get a complimentary verification pass confirming the improvements.
             </p>
           </li>
         </ol>
@@ -326,24 +326,24 @@
           <div>
             <h2 class="section-heading">One flat fee. Built for founders and small teams.</h2>
             <p class="section-intro">
-              Get senior-level speed and accessibility diagnostics without a multi-week agency retainer or endless discovery calls.
+              Hands-on speed and accessibility engineering with zero agency retainer or discovery calls. This page runs the same standard: zero external fonts or trackers, WCAG AAA contrast across every text pair, and a compact static bundle.
             </p>
             <ul class="checklist">
               <li>Up to 3 pages audited (desktop 1280x800 and mobile 390x844)</li>
-              <li>Prioritized Google Doc report with severity and effort estimates</li>
-              <li>Exact HTML, CSS, and JavaScript patches ready to copy-paste</li>
-              <li>Optional GitHub Pull Request for static, React, Next.js, or Astro sites</li>
-              <li>One complimentary re-verification pass after your fixes deploy</li>
+              <li>Prioritized Google Doc report ranked by impact and effort</li>
+              <li>Ready-to-ship patches tailored to your HTML, CSS, and JS</li>
+              <li>Optional GitHub Pull Request for static, React, Next.js, or Astro repos</li>
+              <li>One complimentary re-verification pass after deployment</li>
             </ul>
           </div>
 
           <aside class="price-panel" aria-label="Audit pricing and checkout">
             <p class="price-anchor">Typical audits cost $500 to $2,000+</p>
             <p class="price-amount">$99 <span class="price-unit">flat</span></p>
-            <p class="price-sub">Up to 3 pages delivered in 24 hours. Full 100% refund if we do not find at least 3 high-impact fixes.</p>
+            <p class="price-sub">Up to 3 pages delivered in 24 hours. Full refund unless we find 3+ measurable speed bottlenecks, broken requests, or WCAG A/AA blockers.</p>
             <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal <span class="sr-only">(opens in new tab)</span></a>
             <div class="copy-row">
-              <p class="copy-hint">Want a free 2-minute sanity check first?</p>
+              <p class="copy-hint">Prefer zero risk upfront? Email your URL for a free 2-minute sanity check first.</p>
               <button id="copy-email-btn" type="button" class="btn-copy-link" data-email="sahalannabil2525@gmail.com">Copy email address</button>
               <output id="copy-email-status" class="copy-status" aria-live="polite"></output>
               <noscript><p class="wf-noscript">Email: sahalannabil2525@gmail.com</p></noscript>
@@ -372,7 +372,7 @@
           <details class="faq-item" name="faq">
             <summary>What happens right after I pay on PayPal?</summary>
             <p>
-              Send your up to 3 page URLs in the PayPal note (or reply to sahalannabil2525@gmail.com). Your 24-hour clock begins when the URLs arrive, and you receive your completed Google Doc link by email.
+              Send up to 3 page URLs in the PayPal note or email sahalannabil2525@gmail.com. Your 24-hour clock starts when the URLs arrive, and your completed Google Doc report arrives by email.
             </p>
           </details>
           <details class="faq-item" name="faq">
@@ -384,7 +384,7 @@
           <details class="faq-item" name="faq">
             <summary>How does the 100% guarantee work?</summary>
             <p>
-              If we cannot find at least 3 concrete, high-impact improvements across speed and accessibility, reply to the delivery email and we refund your $99 PayPal payment in full.
+              If we do not uncover at least 3 high-impact fixes (a measurable LCP, CLS, or INP bottleneck, broken network request, or WCAG 2.1 A/AA blocker), reply to the delivery email for a full $99 PayPal refund.
             </p>
           </details>
         </div>

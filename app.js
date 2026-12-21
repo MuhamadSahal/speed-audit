@@ -36,7 +36,7 @@
         { value: "0 critical", status: "is-ok" }
       ],
       codeTitle: "After: immediate discovery, zero shift, deferred scripts",
-      code: `<script src="/assets/ui-bundle.js" defer></script>\n<img src="/hero-1200.avif" width="1200" height="675"\n     fetchpriority="high" alt="Live dashboard preview">`
+      code: `<script src="/assets/ui-bundle.js" defer></script>\n<img src="/hero-1200.avif" width="1200" height="675"\nfetchpriority="high" alt="Live dashboard preview">`
     }
   };
 
