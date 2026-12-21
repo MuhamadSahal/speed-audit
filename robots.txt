@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhamadsahal.github.io/speed-audit/sitemap.xml
