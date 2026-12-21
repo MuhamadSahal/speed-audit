@@ -44,7 +44,94 @@
   const patchCode = document.getElementById("patch-code");
   const masterBtn = document.getElementById("btn-master");
   const soundBtn = document.getElementById("btn-sound");
+  const faviconEl = document.getElementById("dynamic-favicon");
+  const sparkWrap = document.getElementById("lcp-sparks");
+  const calibRing = document.getElementById("calib-ring");
   const breakers = Array.from(document.querySelectorAll(".breaker[data-sw]"));
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  const FAVICON_FAIL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090A0D'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23FF4D00' stroke-width='3'/%3E%3Cpath d='M36 11 16 35h14l-2 18 20-24H34l2-18z' fill='%23FF4D00'/%3E%3C/svg%3E";
+  const FAVICON_PASS = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090A0D'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%2300E599' stroke-width='3'/%3E%3Cpath d='M36 11 16 35h14l-2 18 20-24H34l2-18z' fill='%2300E599'/%3E%3C/svg%3E";
+
+  let currentDisplayMs = 4600;
+  let odometerRaf = 0;
+  let wasAllOn = false;
+  let lastTotalSec = "4.60";
+  let lastIsGood = false;
+
+  function syncTab(sec, isGood) {
+    lastTotalSec = sec;
+    lastIsGood = isGood;
+    if (document.hidden) {
+      document.title = isGood
+        ? `✓ ${sec}s Ready · SPEEDFIX`
+        : `⚡ Still ${sec}s? · SPEEDFIX`;
+    } else {
+      document.title = `${sec}s ${isGood ? "PASS" : "FAIL"} · SPEEDFIX // LAB`;
+    }
+    if (faviconEl) {
+      faviconEl.setAttribute("href", isGood ? FAVICON_PASS : FAVICON_FAIL);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    syncTab(lastTotalSec, lastIsGood);
+  });
+
+  function animateReadout(targetMs) {
+    if (!lcpEl) return;
+    if (odometerRaf) cancelAnimationFrame(odometerRaf);
+    if (reduceMotion || currentDisplayMs === targetMs) {
+      currentDisplayMs = targetMs;
+      lcpEl.textContent = (targetMs / 1000).toFixed(2) + " s";
+      return;
+    }
+    const startMs = currentDisplayMs;
+    const delta = targetMs - startMs;
+    const duration = 260;
+    const t0 = performance.now();
+
+    function tick(now) {
+      const p = Math.min((now - t0) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = startMs + delta * eased;
+      currentDisplayMs = val;
+      lcpEl.textContent = (val / 1000).toFixed(2) + " s";
+      if (p < 1) {
+        odometerRaf = requestAnimationFrame(tick);
+      } else {
+        currentDisplayMs = targetMs;
+        lcpEl.textContent = (targetMs / 1000).toFixed(2) + " s";
+        odometerRaf = 0;
+      }
+    }
+    odometerRaf = requestAnimationFrame(tick);
+  }
+
+  function fireSparkBurst() {
+    if (reduceMotion || !sparkWrap) return;
+    sparkWrap.textContent = "";
+    const count = 10;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("span");
+      s.className = "spark" + (i % 3 === 0 ? " is-orange" : "");
+      const ang = (360 / count) * i + (i % 2 === 0 ? 8 : -6);
+      const dist = 34 + (i % 3) * 14;
+      s.style.setProperty("--ang", ang + "deg");
+      s.style.setProperty("--dist", dist + "px");
+      sparkWrap.appendChild(s);
+    }
+    setTimeout(() => { sparkWrap.textContent = ""; }, 520);
+  }
+
+  // Non-blocking calibration ring settles into steady Mint LED
+  if (calibRing) {
+    setTimeout(() => {
+      calibRing.classList.remove("is-calibrating");
+    }, reduceMotion ? 0 : 520);
+  }
 
   function updateUI(announce = false) {
     // Baseline ms subparts summing to 4,600 ms
@@ -72,9 +159,20 @@
     }
 
     if (lcpEl) {
-      lcpEl.textContent = totalSec + " s";
+      if (announce) animateReadout(total);
+      else {
+        currentDisplayMs = total;
+        lcpEl.textContent = totalSec + " s";
+      }
       lcpEl.classList.toggle("is-good", isGood);
     }
+    syncTab(totalSec, isGood);
+
+    if (allOn && !wasAllOn && announce) {
+      fireSparkBurst();
+    }
+    wasAllOn = allOn;
+
     if (statusEl) {
       statusEl.textContent = isGood
         ? "PASS // UNDER 2.5 S GOOD THRESHOLD"
@@ -193,7 +291,6 @@
   }
 
   // Spotlight cursor tracking (skipped for reduced motion)
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion) {
     document.querySelectorAll(".spotlight").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
@@ -202,6 +299,115 @@
         el.style.setProperty("--my", e.clientY - rect.top + "px");
       });
     });
+  }
+
+  // Top 2px scroll progress laser
+  let scrollTick = false;
+  function updateScrollLaser() {
+    scrollTick = false;
+    const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const pct = Math.min(Math.max(window.scrollY / max, 0), 1);
+    document.documentElement.style.setProperty("--scroll-pct", String(pct));
+  }
+  window.addEventListener("scroll", () => {
+    if (!scrollTick) {
+      scrollTick = true;
+      requestAnimationFrame(updateScrollLaser);
+    }
+  }, { passive: true });
+  updateScrollLaser();
+
+  // Hardware corner-bracket reticle cursor (desktop fine pointer + motion OK)
+  const reticleEl = document.getElementById("hw-reticle");
+  if (reticleEl && finePointer && !reduceMotion) {
+    let rx = -100;
+    let ry = -100;
+    let tx = -100;
+    let ty = -100;
+    let reticleLoop = 0;
+
+    function tickReticle() {
+      rx += (tx - rx) * 0.24;
+      ry += (ty - ry) * 0.24;
+      reticleEl.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      if (Math.abs(tx - rx) > 0.2 || Math.abs(ty - ry) > 0.2) {
+        reticleLoop = requestAnimationFrame(tickReticle);
+      } else {
+        reticleLoop = 0;
+      }
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      document.body.classList.add("has-reticle", "reticle-visible");
+      tx = e.clientX;
+      ty = e.clientY;
+      const locked = Boolean(e.target?.closest("a, button, summary, [role='switch']"));
+      document.body.classList.toggle("reticle-locked", locked);
+      if (!reticleLoop) reticleLoop = requestAnimationFrame(tickReticle);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      document.body.classList.remove("reticle-visible", "reticle-locked");
+    });
+
+    // Subtle magnetic pull (max +/-5px) on primary signal CTAs
+    document.querySelectorAll(".btn-signal, .bento-cta-btn").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5;
+        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 4;
+        btn.style.setProperty("--mag-x", dx.toFixed(1) + "px");
+        btn.style.setProperty("--mag-y", dy.toFixed(1) + "px");
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      });
+    });
+
+    // 3D perspective tilt + specular glint on the $99 Calibration Ticket
+    const ticket = document.getElementById("ticket-card");
+    if (ticket) {
+      ticket.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = ticket.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rotY = (px - 0.5) * 6;
+        const rotX = (0.5 - py) * 5;
+        ticket.style.setProperty("--rx", rotX.toFixed(2) + "deg");
+        ticket.style.setProperty("--ry", rotY.toFixed(2) + "deg");
+        ticket.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        ticket.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+      ticket.addEventListener("pointerleave", () => {
+        ticket.style.setProperty("--rx", "0deg");
+        ticket.style.setProperty("--ry", "0deg");
+      });
+    }
+  }
+
+  // IntersectionObserver stagger scroll-reveal (progressive enhancement)
+  const revealTargets = Array.from(document.querySelectorAll(".bento-cell, .protocol-step, .ticket"));
+  if (!reduceMotion && "IntersectionObserver" in window && revealTargets.length) {
+    document.documentElement.classList.add("js-reveal");
+    revealTargets.forEach((el, idx) => {
+      el.setAttribute("data-reveal", "");
+      el.style.setProperty("--reveal-delay", ((idx % 4) * 55) + "ms");
+    });
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+    revealTargets.forEach((el) => io.observe(el));
   }
 
   // Native <dialog> Command Palette (Cmd/Ctrl+K)
@@ -240,33 +446,41 @@
 
   if (auditBtn && auditOut) {
     auditBtn.addEventListener("click", () => {
-      const nav = performance.getEntriesByType("navigation")[0];
-      const resources = performance.getEntriesByType("resource");
-      const extHosts = new Set(
-        resources
-          .map((r) => {
-            try { return new URL(r.name).origin; } catch { return ""; }
-          })
-          .filter((o) => o && o !== location.origin && !o.includes("fonts."))
-      );
-      const ttfb = nav ? Math.round(nav.responseStart - nav.startTime) : 0;
-      const domReady = nav ? Math.round(nav.domContentLoadedEventEnd - nav.startTime) : 0;
-      const totalKB = nav && nav.transferSize ? ((nav.transferSize + resources.reduce((a, b) => a + (b.transferSize || 0), 0)) / 1024).toFixed(1) : "cached";
-      const nodes = document.querySelectorAll("*").length;
-      const scripts = document.scripts.length;
-
+      auditBtn.classList.add("is-spinning");
       auditOut.hidden = false;
-      auditOut.textContent =
-        "LIVE SELF-AUDIT // " + location.hostname + "\n" +
-        "──────────────────────────────────────\n" +
-        "TTFB:               " + ttfb + " ms\n" +
-        "DOM Ready:          " + domReady + " ms\n" +
-        "Transfer Size:      " + totalKB + (totalKB === "cached" ? "" : " KB") + "\n" +
-        "DOM Nodes:          " + nodes + "\n" +
-        "Scripts:            " + scripts + " (deferred, 0 inline)\n" +
-        "3rd-Party Trackers: " + extHosts.size + "\n" +
-        "Status:             VERIFIED CLEAN";
-      playClick(true);
+      auditOut.textContent = "SAMPLING PERFORMANCE ENTRIES...";
+      playClick(false);
+
+      setTimeout(() => {
+        auditBtn.classList.remove("is-spinning");
+        const nav = performance.getEntriesByType("navigation")[0];
+        const resources = performance.getEntriesByType("resource");
+        const extHosts = new Set(
+          resources
+            .map((r) => {
+              try { return new URL(r.name).origin; } catch { return ""; }
+            })
+            .filter((o) => o && o !== location.origin && !o.includes("fonts."))
+        );
+        const ttfb = nav ? Math.round(nav.responseStart - nav.startTime) : 0;
+        const domReady = nav ? Math.round(nav.domContentLoadedEventEnd - nav.startTime) : 0;
+        const totalKB = nav && nav.transferSize ? ((nav.transferSize + resources.reduce((a, b) => a + (b.transferSize || 0), 0)) / 1024).toFixed(1) : "cached";
+        const nodes = document.querySelectorAll("*").length;
+        const scripts = document.scripts.length;
+
+        auditOut.textContent =
+          "LIVE SELF-AUDIT // " + location.hostname + "\n" +
+          "──────────────────────────────────────\n" +
+          "TTFB:               " + ttfb + " ms\n" +
+          "DOM Ready:          " + domReady + " ms\n" +
+          "Transfer Size:      " + totalKB + (totalKB === "cached" ? "" : " KB") + "\n" +
+          "DOM Nodes:          " + nodes + "\n" +
+          "Scripts:            " + scripts + " (deferred, 0 inline)\n" +
+          "3rd-Party Trackers: " + extHosts.size + "\n" +
+          "Service Worker:     " + (navigator.serviceWorker?.controller ? "ACTIVE" : "REGISTERED") + "\n" +
+          "Status:             VERIFIED CLEAN";
+        playClick(true);
+      }, reduceMotion ? 0 : 300);
     });
   }
 
@@ -316,6 +530,24 @@
         if (other !== details) other.open = false;
       }
     }, { capture: true });
+  }
+
+  // Register offline fallback Service Worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  // DevTools console easter egg
+  try {
+    console.log(
+      "%c SPEEDFIX // LAB %c Built zero-framework. Press Cmd/Ctrl+K to run a live self-audit. ",
+      "background:#FF4D00;color:#090A0D;font-weight:700;padding:4px 6px;font-family:monospace;",
+      "background:#090A0D;color:#00E599;padding:4px 8px;border:1px solid #00E599;font-family:monospace;"
+    );
+  } catch {
+    // Console unavailable
   }
 
   // Initial render

@@ -41,6 +41,116 @@
   --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
   --mx: 50%;
   --my: 50%;
+  --scroll-pct: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #ff4d00 #101217;
+}
+
+::selection {
+  background: var(--orange);
+  color: #090a0d;
+}
+
+pre ::selection,
+code ::selection {
+  background: var(--mint);
+  color: #090a0d;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--obs-1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border: 2px solid var(--obs-1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6928;
+}
+
+/* 2px top scroll progress laser sweeping Orange -> Mint */
+.scroll-laser {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  z-index: 980;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--orange) 0%, var(--amber) 48%, var(--mint) 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-pct));
+  will-change: transform;
+}
+
+/* Precision hardware corner-bracket reticle cursor (desktop fine pointer only) */
+.hw-reticle {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-reticle .hw-reticle {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 28px;
+    block-size: 28px;
+    margin: -14px 0 0 -14px;
+    pointer-events: none;
+    z-index: 950;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 160ms var(--ease), inline-size 160ms var(--ease), block-size 160ms var(--ease), margin 160ms var(--ease);
+    background:
+      linear-gradient(var(--mint), var(--mint)) top left / 7px 1.5px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) top left / 1.5px 7px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) top right / 7px 1.5px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) top right / 1.5px 7px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) bottom left / 7px 1.5px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) bottom left / 1.5px 7px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) bottom right / 7px 1.5px no-repeat,
+      linear-gradient(var(--mint), var(--mint)) bottom right / 1.5px 7px no-repeat;
+  }
+
+  body.has-reticle.reticle-visible .hw-reticle {
+    opacity: 0.72;
+  }
+
+  body.has-reticle.reticle-locked .hw-reticle {
+    opacity: 1;
+    inline-size: 36px;
+    block-size: 36px;
+    margin: -18px 0 0 -18px;
+    background:
+      linear-gradient(var(--orange), var(--orange)) top left / 9px 2px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) top left / 2px 9px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) top right / 9px 2px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) top right / 2px 9px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) bottom left / 9px 2px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) bottom left / 2px 9px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) bottom right / 9px 2px no-repeat,
+      linear-gradient(var(--orange), var(--orange)) bottom right / 2px 9px no-repeat;
+  }
+
+  .reticle-dot {
+    inline-size: 3px;
+    block-size: 3px;
+    background: var(--mint);
+    transition: background-color 140ms var(--ease), transform 140ms var(--ease);
+  }
+
+  body.reticle-locked .reticle-dot {
+    background: var(--orange);
+    transform: scale(1.4);
+  }
 }
 
 *, *::before, *::after {
@@ -309,16 +419,17 @@ code, pre {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), transform 120ms var(--ease);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: background-color 150ms var(--ease), transform 160ms var(--ease-snap);
 }
 
 .btn-signal:hover {
   background: #ff6928;
-  transform: translateY(-1px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1px), 0);
 }
 
 .btn-signal:active {
-  transform: translateY(0) scale(0.98);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(0.98);
 }
 
 .btn-ghost {
@@ -392,6 +503,64 @@ code, pre {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--obs-muted);
+}
+
+.screen-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.calib-ring {
+  flex-shrink: 0;
+  display: none;
+}
+
+.calib-ring.is-calibrating {
+  display: inline-block;
+  animation: hw-spin 0.55s linear infinite;
+}
+
+.calib-led {
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(0, 229, 153, 0.75);
+  animation: hw-led-pulse 2.2s ease-in-out infinite;
+}
+
+.calib-ring.is-calibrating + .calib-led {
+  display: none;
+}
+
+.readout-burst-wrap {
+  position: relative;
+}
+
+.lcp-sparks {
+  position: absolute;
+  inset-inline-start: 2.2rem;
+  inset-block-start: 1.4rem;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.spark {
+  position: absolute;
+  inline-size: 10px;
+  block-size: 2px;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(0, 229, 153, 0.8);
+  opacity: 0;
+  transform-origin: left center;
+  animation: hw-spark 460ms var(--ease-snap) forwards;
+}
+
+.spark.is-orange {
+  background: var(--orange);
+  box-shadow: 0 0 8px rgba(255, 77, 0, 0.75);
 }
 
 .rack-controls {
@@ -659,6 +828,7 @@ code, pre {
   border-inline-start: 1px dashed rgba(0, 229, 153, 0.7);
   pointer-events: none;
   z-index: 2;
+  animation: hw-laser-pulse 2.4s ease-in-out infinite;
 }
 
 .scope-row {
@@ -714,9 +884,22 @@ code, pre {
 }
 
 .sim-viewport {
+  position: relative;
+  overflow: hidden;
   background: var(--obs-0);
   border: 1px solid var(--obs-line);
   padding: 0.7rem;
+}
+
+.sim-viewport::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  block-size: 28px;
+  inset-block-start: -28px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0, 229, 153, 0.12), transparent);
+  animation: hw-scanline 3.8s linear infinite;
 }
 
 .sim-chrome {
@@ -1002,12 +1185,64 @@ code, pre {
   font-weight: 600;
   text-transform: uppercase;
   text-decoration: none;
-  transition: transform 140ms var(--ease), background-color 140ms var(--ease);
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 160ms var(--ease-snap), background-color 140ms var(--ease);
 }
 
 .bento-cta-btn:hover {
   background: #1d2028;
-  transform: translateY(-1px);
+  transform: translate3d(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 1px), 0);
+}
+
+/* Autopsy Room animated SVG schematics */
+.anim-dash {
+  animation: hw-dash 1.8s linear infinite;
+}
+
+.anim-dash-slow {
+  animation: hw-dash 2.6s linear infinite;
+}
+
+.anim-trace {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: hw-ecg 3.2s var(--ease) infinite;
+}
+
+.anim-blink {
+  animation: hw-led-pulse 1.5s ease-in-out infinite;
+}
+
+.anim-pulse {
+  animation: hw-pulse-soft 2s ease-in-out infinite;
+}
+
+.anim-collide {
+  animation: hw-collide 2.4s ease-in-out infinite;
+}
+
+.anim-caret {
+  animation: hw-caret 1s steps(1, end) infinite;
+}
+
+.anim-cls {
+  animation: hw-cls-jump 2.4s var(--ease) infinite;
+}
+
+.anim-slot {
+  transform-origin: 130px 38px;
+  animation: hw-slot-breathe 2.8s ease-in-out infinite;
+}
+
+/* Stagger scroll reveal (only active when JS adds .js-reveal) */
+html.js-reveal [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease) var(--reveal-delay, 0ms), transform 460ms var(--ease) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal [data-reveal].is-in {
+  opacity: 1;
 }
 
 /* ============================================================================
@@ -1075,14 +1310,38 @@ code, pre {
 /* Collectible $99 Calibration Ticket */
 .ticket-wrap {
   container: ticket / inline-size;
+  perspective: 1100px;
 }
 
 .ticket {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr;
   background: var(--bone-1);
   border: 2px solid var(--bone-text);
   box-shadow: 10px 10px 0 var(--bone-text);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-snap), box-shadow 240ms var(--ease-snap);
+}
+
+.ticket:hover {
+  box-shadow: 14px 14px 0 var(--bone-text);
+}
+
+.ticket-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.24), transparent 55%);
+  transition: opacity 220ms var(--ease);
+}
+
+.ticket:hover .ticket-glint {
+  opacity: 1;
 }
 
 .ticket-main {
@@ -1315,6 +1574,35 @@ code, pre {
   color: var(--obs-text);
   border: 1px solid var(--obs-line-hi);
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease-snap), display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+
+.cmd-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .cmd-dialog[open] {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+.cmd-item-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cmd-spinner {
+  display: none;
+  flex-shrink: 0;
+  animation: hw-spin 0.6s linear infinite;
+}
+
+.cmd-item.is-spinning .cmd-spinner {
+  display: inline-block;
 }
 
 .cmd-dialog::backdrop {
@@ -1475,6 +1763,72 @@ code, pre {
 }
 
 /* Accessibility Preferences */
+@keyframes hw-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hw-led-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.42; }
+}
+
+@keyframes hw-laser-pulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes hw-scanline {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(180px); }
+}
+
+@keyframes hw-dash {
+  to { stroke-dashoffset: -14; }
+}
+
+@keyframes hw-ecg {
+  0% { stroke-dashoffset: 280; opacity: 0.3; }
+  48% { stroke-dashoffset: 0; opacity: 1; }
+  82% { stroke-dashoffset: 0; opacity: 0.95; }
+  100% { stroke-dashoffset: -280; opacity: 0.25; }
+}
+
+@keyframes hw-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes hw-collide {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes hw-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes hw-cls-jump {
+  0%, 35%, 100% { transform: translateY(0); }
+  55%, 75% { transform: translateY(6px); }
+}
+
+@keyframes hw-slot-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes hw-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--ang)) translateX(0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--ang)) translateX(var(--dist)) scaleX(0.3);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1482,11 +1836,25 @@ code, pre {
 
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 
-  .spotlight::before {
-    display: none;
+  .spotlight::before,
+  .hw-reticle,
+  .sim-viewport::after,
+  .ticket-glint,
+  .lcp-sparks {
+    display: none !important;
+  }
+
+  .ticket {
+    transform: none !important;
+  }
+
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -1519,7 +1887,7 @@ code, pre {
 }
 
 @media print {
-  .site-header, .skip-link, .cmd-dialog, .rack-controls, .copy-block {
+  .site-header, .skip-link, .cmd-dialog, .rack-controls, .copy-block, .scroll-laser, .hw-reticle, .lcp-sparks, .ticket-glint {
     display: none !important;
   }
 

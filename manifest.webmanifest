@@ -1,0 +1,18 @@
+{
+  "name": "SPEEDFIX // LAB",
+  "short_name": "SPEEDFIX",
+  "description": "Precision 24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages ($99 flat).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090A0D",
+  "theme_color": "#090A0D",
+  "icons": [
+    {
+      "src": "favicon.svg?v=wild3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

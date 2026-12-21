@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OFFLINE DIAGNOSTIC · SPEEDFIX // LAB</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090A0D">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090A0D'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23FFB020' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%23FFB020' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23FFB020'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --obs-0: #090a0d;
+      --obs-1: #101217;
+      --obs-2: #171a21;
+      --obs-line: #252935;
+      --obs-line-hi: #3a4052;
+      --obs-text: #f3f1ec;
+      --obs-muted: #9da4b4;
+      --orange: #ff4d00;
+      --orange-ink: #ff6320;
+      --amber: #ffb020;
+      --mint: #00e599;
+      --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      scrollbar-width: thin;
+      scrollbar-color: #ffb020 #101217;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: #ffb020;
+      color: #090a0d;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      font-family: var(--font-display);
+      color: var(--obs-text);
+      background:
+        linear-gradient(to right, rgba(37, 41, 53, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 41, 53, 0.35) 1px, transparent 1px),
+        var(--obs-0);
+      background-size: 48px 48px;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 2px;
+      background: linear-gradient(90deg, var(--amber), var(--orange), var(--amber));
+      z-index: 100;
+    }
+
+    .container {
+      inline-size: min(60rem, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .topbar {
+      border-block-end: 1px solid var(--obs-line);
+      background: rgba(9, 10, 13, 0.94);
+    }
+
+    .topbar-inner {
+      min-block-size: 3.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--obs-text);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .brand-slash {
+      color: var(--orange-ink);
+    }
+
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(255, 176, 32, 0.55);
+      background: #231907;
+      color: var(--amber);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .net-badge.is-online {
+      border-color: rgba(0, 229, 153, 0.6);
+      background: #0a221a;
+      color: var(--mint);
+    }
+
+    .led {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: pulse-led 1.4s ease-in-out infinite;
+    }
+
+    main {
+      display: grid;
+      align-items: center;
+      padding-block: clamp(2rem, 6vw, 4rem);
+    }
+
+    .panel {
+      background: var(--obs-1);
+      border: 1px solid var(--obs-line-hi);
+      box-shadow: 0 32px 80px -32px rgba(0, 0, 0, 0.9);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 48em) {
+      .panel {
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      }
+    }
+
+    .radar-pane {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: var(--obs-0);
+      border-block-end: 1px solid var(--obs-line);
+    }
+
+    @media (min-width: 48em) {
+      .radar-pane {
+        border-block-end: 0;
+        border-inline-end: 1px solid var(--obs-line);
+      }
+    }
+
+    .radar-sweep {
+      transform-origin: 90px 90px;
+      animation: sweep 3.2s linear infinite;
+    }
+
+    .radar-ring {
+      transform-origin: 90px 90px;
+      animation: ping 2.4s ease-out infinite;
+    }
+
+    .content-pane {
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: var(--obs-muted);
+    }
+
+    .cached-card {
+      background: var(--obs-0);
+      border: 1px solid var(--obs-line);
+      border-inline-start: 3px solid var(--orange);
+      padding: 1rem 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .cached-card strong {
+      color: var(--obs-text);
+    }
+
+    .cached-card .mint {
+      color: var(--mint);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-signal,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-block-size: 48px;
+      padding: 0.75rem 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-signal {
+      background: var(--orange);
+      color: #090a0d;
+      border: 1px solid var(--orange);
+    }
+
+    .btn-signal:hover {
+      background: #ff6928;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--obs-2);
+      color: var(--obs-text);
+      border: 1px solid var(--obs-line-hi);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .spin-ring {
+      display: none;
+      inline-size: 16px;
+      block-size: 16px;
+      animation: sweep 0.7s linear infinite;
+    }
+
+    .is-checking .spin-ring {
+      display: inline-block;
+    }
+
+    .live-note {
+      min-block-size: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--mint);
+    }
+
+    :where(a, button):focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--obs-line);
+      padding-block: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--obs-muted);
+      background: rgba(9, 10, 13, 0.94);
+    }
+
+    @keyframes sweep {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.45); opacity: 0.8; }
+      100% { transform: scale(1.15); opacity: 0; }
+    }
+
+    @keyframes pulse-led {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @media (max-width: 34em) {
+      .actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .radar-sweep, .radar-ring, .led, .spin-ring {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#090A0D"/>
+          <rect x="3" y="3" width="58" height="58" fill="none" stroke="#FFB020" stroke-width="3"/>
+          <path d="M36 11 16 35h14l-2 18 20-24H34l2-18z" fill="#FFB020"/>
+        </svg>
+        <span>SPEEDFIX <span class="brand-slash">//</span> LAB</span>
+      </div>
+      <span id="net-badge" class="net-badge"><span class="led" aria-hidden="true"></span><span id="net-label">OFFLINE</span></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="panel" aria-labelledby="offline-title">
+        <div class="radar-pane" aria-hidden="true">
+          <svg width="180" height="180" viewBox="0 0 180 180" fill="none">
+            <circle cx="90" cy="90" r="78" stroke="#252935" stroke-width="1"/>
+            <circle cx="90" cy="90" r="54" stroke="#252935" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="90" cy="90" r="28" stroke="#3a4052" stroke-width="1"/>
+            <path d="M90 12 V168 M12 90 H168" stroke="#1b1f29" stroke-width="1"/>
+            <circle class="radar-ring" cx="90" cy="90" r="68" stroke="#FFB020" stroke-width="1.5"/>
+            <g class="radar-sweep">
+              <path d="M90 90 L90 14 A76 76 0 0 1 154 48 Z" fill="#FFB020" fill-opacity="0.16"/>
+              <line x1="90" y1="90" x2="90" y2="14" stroke="#FFB020" stroke-width="2"/>
+            </g>
+            <circle cx="90" cy="90" r="5" fill="#FF4D00"/>
+          </svg>
+        </div>
+
+        <div class="content-pane">
+          <div>
+            <div class="eyebrow">SIGNAL LOST // OFFLINE DIAGNOSTIC</div>
+            <h1 id="offline-title">Connection dropped. Spec cached.</h1>
+          </div>
+
+          <p>
+            You are offline, so live telemetry is paused. This fallback page was served directly from the local Service Worker cache so you can still grab the offer details or email address.
+          </p>
+
+          <div class="cached-card">
+            <div><strong>OFFER:</strong> $99 flat, 24-hour LCP &amp; WCAG 2.1 AA audit</div>
+            <div><strong>SCOPE:</strong> Up to 3 pages · desktop + mobile · Google Doc or GitHub PR</div>
+            <div><strong>GUARANTEE:</strong> <span class="mint">Full $99 refund unless 3+ measurable fixes found</span></div>
+            <div><strong>DIRECT:</strong> sahalannabil2525@gmail.com</div>
+          </div>
+
+          <div class="actions">
+            <button id="retry-btn" type="button" class="btn-signal">
+              <svg class="spin-ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#090a0d" stroke-opacity="0.3" stroke-width="3"/>
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="#090a0d" stroke-width="3" stroke-linecap="square"/>
+              </svg>
+              <span>Retry Connection</span>
+            </button>
+            <button id="copy-btn" type="button" class="btn-ghost">Copy email</button>
+          </div>
+
+          <output id="live-note" class="live-note" aria-live="polite"></output>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      SPEEDFIX // LAB · Local offline fallback served by sw.js (speedfix-wild3).
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const badge = document.getElementById("net-badge");
+      const netLabel = document.getElementById("net-label");
+      const retryBtn = document.getElementById("retry-btn");
+      const copyBtn = document.getElementById("copy-btn");
+      const note = document.getElementById("live-note");
+
+      function syncOnline() {
+        const online = navigator.onLine;
+        badge.classList.toggle("is-online", online);
+        netLabel.textContent = online ? "LINK READY" : "OFFLINE";
+        if (online) {
+          note.textContent = "Signal detected. Click Retry Connection to load the live console.";
+        }
+      }
+
+      window.addEventListener("online", syncOnline);
+      window.addEventListener("offline", syncOnline);
+      syncOnline();
+
+      retryBtn.addEventListener("click", () => {
+        retryBtn.classList.add("is-checking");
+        note.textContent = "Probing network...";
+        setTimeout(() => {
+          retryBtn.classList.remove("is-checking");
+          if (navigator.onLine) {
+            location.href = location.pathname.startsWith("/speed-audit/") ? "/speed-audit/" : "/";
+          } else {
+            note.textContent = "Still offline. Reconnect to Wi-Fi or mobile data and try again.";
+          }
+        }, 380);
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        const email = "sahalannabil2525@gmail.com";
+        try {
+          await navigator.clipboard.writeText(email);
+          copyBtn.textContent = "Email copied";
+          note.textContent = "Copied " + email + " to clipboard.";
+          setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2400);
+        } catch {
+          note.textContent = "Email: " + email;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
