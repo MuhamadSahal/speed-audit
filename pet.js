@@ -127,6 +127,8 @@
   let x = 24;
   let targetX = 24;
   let hop = 0;
+  let lift = 0;
+  let dangle = 0;
   let facing = 0; // 0 right, 180 left
   let lastCursorX = 220;
   let lastInputMs = Date.now();
@@ -135,6 +137,8 @@
   let faqSpoke = false;
   let moveRaf = 0;
   let hopRaf = 0;
+  let fallRaf = 0;
+  let fallSound = null;
   let ballRaf = 0;
   let lastLegSwapMs = 0;
   let wagTimer = 0;
@@ -144,6 +148,18 @@
   let sleepParticleTimer = 0;
   let snoreTimer = 0;
   let hoverTimer = 0;
+  let holdTimer = 0;
+  let heldLegTimer = 0;
+  let heldFxTimer = 0;
+  let heldVoiceTimer = 0;
+  let pointerId = null;
+  let isPointerDown = false;
+  let pickedUp = false;
+  let suppressNextClick = false;
+  let downX = 0;
+  let downY = 0;
+  let lastDragX = 0;
+  let dragVx = 0;
   let ballExpireTimer = 0;
   let ballActive = false;
   let ballX = 0;
@@ -167,17 +183,24 @@
   }
 
   function applyTransform() {
+    const totalLift = hop + lift;
     petEl.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
-    petBtn.style.setProperty("--hop", (-hop).toFixed(1) + "px");
+    petEl.style.setProperty("--lift", totalLift.toFixed(1) + "px");
+    petEl.dataset.lift = String(Math.round(totalLift));
+    petBtn.style.setProperty("--hop", (-totalLift).toFixed(1) + "px");
     petBtn.style.setProperty("--flip", facing + "deg");
+    petBtn.style.setProperty("--dangle", dangle.toFixed(1) + "deg");
     if (shadowEl) {
-      const s = Math.max(0.45, 1 - hop / 80);
-      shadowEl.style.transform = `scaleX(${s.toFixed(2)})`;
+      const sx = Math.max(0.28, 1 - totalLift / 420);
+      const op = Math.max(0.18, 1 - totalLift / 520);
+      shadowEl.style.transform = `scaleX(${sx.toFixed(2)})`;
+      shadowEl.style.opacity = op.toFixed(2);
     }
     if (ballCarrying && ballEl) {
       const mouthX = facing === 180 ? x + 6 : x + petWidth() - 18;
       ballEl.style.transform = `translate3d(${mouthX.toFixed(1)}px, -22px, 0)`;
     }
+    bubbleEl.classList.toggle("is-below", window.innerHeight - totalLift - petWidth() < 86);
   }
 
   function showBubble(text, ms = 2600) {
@@ -186,22 +209,26 @@
     bubbleEl.classList.add("is-show");
     // Flip bubble anchor edge cleanly if near right side of viewport
     bubbleEl.classList.toggle("is-right", x > window.innerWidth - 190);
+    bubbleEl.classList.toggle("is-below", window.innerHeight - (hop + lift) - petWidth() < 86);
     if (bubbleTimer) clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(() => {
       bubbleEl.classList.remove("is-show");
     }, ms);
   }
 
-  function spawnParticle(char, kind) {
+  function spawnParticle(char, kind, customX, customY) {
     if (state === "hidden" || reduceMotion) return;
     const span = document.createElement("span");
     span.className = "pet-particle is-" + kind;
     span.textContent = char;
-    const px = x + petWidth() * (0.25 + Math.random() * 0.5);
-    const py = window.innerHeight - petWidth() - 18 - hop;
+    const px = customX !== undefined ? customX : x + petWidth() * (0.25 + Math.random() * 0.5);
+    const py = customY !== undefined ? customY : window.innerHeight - petWidth() - 18 - (hop + lift);
     span.style.left = px.toFixed(1) + "px";
     span.style.top = py.toFixed(1) + "px";
-    span.style.setProperty("--dx", ((Math.random() - 0.5) * 32).toFixed(1) + "px");
+    const dx = kind === "dust"
+      ? (customX !== undefined && customX < x + petWidth() / 2 ? -1 : 1) * (14 + Math.random() * 26)
+      : (Math.random() - 0.5) * 32;
+    span.style.setProperty("--dx", dx.toFixed(1) + "px");
     fxEl.appendChild(span);
     span.addEventListener("animationend", () => span.remove(), { once: true });
     setTimeout(() => span.remove(), 1100);
@@ -481,7 +508,213 @@
     ballRaf = requestAnimationFrame(tickBall);
   }
 
+  function clearHeldTimers() {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+    if (heldLegTimer) { clearInterval(heldLegTimer); heldLegTimer = 0; }
+    if (heldFxTimer) { clearInterval(heldFxTimer); heldFxTimer = 0; }
+    if (heldVoiceTimer) { clearInterval(heldVoiceTimer); heldVoiceTimer = 0; }
+  }
+
+  function startPickup(cx, cy) {
+    if (state === "hidden") return;
+    if (window.SFX && !window.SFX.isOn()) {
+      window.SFX.enable();
+    }
+    pickedUp = true;
+    lastInputMs = Date.now();
+    if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = 0; }
+    if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; }
+    if (hopRaf) { cancelAnimationFrame(hopRaf); hopRaf = 0; }
+    if (fallRaf) { cancelAnimationFrame(fallRaf); fallRaf = 0; }
+    if (fallSound) { fallSound.stop(); fallSound = null; }
+    stopSleepFx();
+    hideBall();
+
+    setState("held");
+    petBtn.classList.remove("is-falling", "is-splat", "is-squash", "is-stretch", "is-bow", "is-wiggle", "is-tilt");
+    petBtn.classList.add("is-held");
+
+    frameState.eyes = "happy";
+    frameState.mouth = "tongue";
+    frameState.tail = "A";
+    draw();
+
+    x = clampX(cx - petWidth() / 2);
+    lift = reduceMotion
+      ? 0
+      : Math.max(36, Math.min(window.innerHeight - petWidth() - 24, window.innerHeight - 12 - petWidth() / 2 - cy));
+    hop = 0;
+    dangle = 0;
+    applyTransform();
+
+    window.SFX?.pet?.pickup();
+
+    const lines = ["wheee!! ♥", "up up up! ♪", "i'm flying!!", "hold me forever ♥", "*happy dangling*"];
+    showBubble(lines[Math.floor(Math.random() * lines.length)], 2800);
+
+    spawnParticle("♥", "heart");
+    setTimeout(() => spawnParticle("♪", "note"), 90);
+    setTimeout(() => spawnParticle("✦", "sparkle"), 180);
+
+    heldLegTimer = setInterval(() => {
+      if (state !== "held") return;
+      frameState.legs = frameState.legs === "A" ? "B" : "A";
+      frameState.tail = frameState.tail === "A" ? "B" : "A";
+      draw();
+    }, 95);
+
+    let fxToggle = 0;
+    heldFxTimer = setInterval(() => {
+      if (state !== "held" || document.hidden) return;
+      const kinds = [["♥", "heart"], ["♪", "note"], ["✦", "sparkle"]];
+      const pick = kinds[fxToggle % kinds.length];
+      fxToggle++;
+      spawnParticle(pick[0], pick[1]);
+    }, 460);
+
+    heldVoiceTimer = setInterval(() => {
+      if (state !== "held" || document.hidden) return;
+      if (Math.random() < 0.5) window.SFX?.pet?.pant(2);
+      else window.SFX?.pet?.yip(1.22);
+    }, 1900);
+  }
+
+  function handleGroundHit(impactVy) {
+    if (fallSound) { fallSound.stop(); fallSound = null; }
+    const impact = Math.max(0.45, Math.min(1, impactVy / 20));
+    setState("land");
+    window.SFX?.pet?.thud(impact);
+    pulseClass("is-splat", 420);
+
+    frameState.eyes = "blink";
+    frameState.mouth = "closed";
+    frameState.legs = "A";
+    draw();
+
+    const footY = window.innerHeight - 16;
+    const center = x + petWidth() / 2;
+    for (let i = 0; i < 6; i++) {
+      const sideSign = i % 2 === 0 ? -1 : 1;
+      const offset = sideSign * (10 + Math.random() * 18);
+      spawnParticle(i % 2 === 0 ? "•" : "▪", "dust", center + offset, footY);
+    }
+
+    applyTransform();
+
+    if (impact > 0.55) {
+      setTimeout(() => {
+        if (state === "land") doHop(Math.round(impact * 18), 210);
+      }, 130);
+    }
+
+    setTimeout(() => {
+      if (state !== "land") return;
+      frameState.eyes = "happy";
+      draw();
+      startWag(1200);
+      const lines = ["oof! nailed it", "10/10 landing!", "*dusts off paws*", "again! drop me again!"];
+      showBubble(lines[Math.floor(Math.random() * lines.length)], 2400);
+    }, 320);
+
+    setTimeout(() => {
+      if (state === "land") {
+        setState("idle");
+        frameState.eyes = "open";
+        frameState.mouth = "closed";
+        draw();
+      }
+    }, 1300);
+  }
+
+  function releaseDrop() {
+    clearHeldTimers();
+    petBtn.classList.remove("is-held");
+    dangle = 0;
+
+    if (reduceMotion || lift <= 2) {
+      lift = 0;
+      hop = 0;
+      setState("idle");
+      frameState.eyes = "open";
+      frameState.mouth = "closed";
+      frameState.legs = "A";
+      frameState.tail = "none";
+      draw();
+      applyTransform();
+      window.SFX?.pet?.thud(0.5);
+      showBubble("safe landing! ♥");
+      return;
+    }
+
+    setState("fall");
+    petBtn.classList.add("is-falling");
+    frameState.eyes = "open";
+    frameState.mouth = "tongue";
+    draw();
+
+    const fallLines = ["whoaaa!!", "incoming!!", "geronimo!!"];
+    showBubble(fallLines[Math.floor(Math.random() * fallLines.length)], 1600);
+    fallSound = window.SFX?.pet?.fall() || null;
+
+    let vy = 0;
+    let vx = Math.max(-9, Math.min(9, dragVx * 0.45));
+    const gravity = 0.85;
+    let lastFlail = performance.now();
+
+    function stepFall() {
+      if (document.hidden || state === "hidden") {
+        if (fallSound) { fallSound.stop(); fallSound = null; }
+        petBtn.classList.remove("is-falling");
+        lift = 0;
+        dangle = 0;
+        fallRaf = 0;
+        if (state !== "hidden") setState("idle");
+        applyTransform();
+        return;
+      }
+
+      vy += gravity;
+      lift -= vy;
+      x += vx;
+      if (x < 8) {
+        x = 8;
+        vx = Math.abs(vx) * 0.5;
+      } else if (x > window.innerWidth - petWidth() - 8) {
+        x = window.innerWidth - petWidth() - 8;
+        vx = -Math.abs(vx) * 0.5;
+      }
+      vx *= 0.985;
+      dangle = Math.max(-18, Math.min(18, vx * 2.2));
+
+      const now = performance.now();
+      if (now - lastFlail >= 75) {
+        lastFlail = now;
+        frameState.legs = frameState.legs === "A" ? "B" : "A";
+        draw();
+      }
+
+      if (lift <= 0) {
+        lift = 0;
+        dangle = 0;
+        fallRaf = 0;
+        petBtn.classList.remove("is-falling");
+        handleGroundHit(vy);
+        return;
+      }
+
+      applyTransform();
+      fallRaf = requestAnimationFrame(stepFall);
+    }
+
+    fallRaf = requestAnimationFrame(stepFall);
+  }
+
   function handlePetClick() {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    if (state === "held" || state === "fall" || state === "land") return;
     if (window.SFX && !window.SFX.isOn()) {
       window.SFX.enable();
     }
@@ -592,10 +825,16 @@
   function hidePet() {
     hiddenByUser = true;
     try { localStorage.setItem(LS_PET, "off"); } catch { /* noop */ }
+    clearHeldTimers();
     stopSleepFx();
     hideBall();
     if (moveRaf) { cancelAnimationFrame(moveRaf); moveRaf = 0; }
+    if (fallRaf) { cancelAnimationFrame(fallRaf); fallRaf = 0; }
+    if (fallSound) { fallSound.stop(); fallSound = null; }
     if (blinkTimer) { clearTimeout(blinkTimer); blinkTimer = 0; }
+    lift = 0;
+    dangle = 0;
+    petBtn.classList.remove("is-held", "is-falling", "is-splat");
     setState("hidden");
   }
 
@@ -612,21 +851,80 @@
   }
 
   // Event listeners
+  petBtn.addEventListener("pointerdown", (e) => {
+    if (state === "hidden") return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    isPointerDown = true;
+    pickedUp = false;
+    pointerId = e.pointerId;
+    downX = lastDragX = e.clientX;
+    downY = e.clientY;
+    dragVx = 0;
+    try { petBtn.setPointerCapture(e.pointerId); } catch { /* noop */ }
+    if (holdTimer) clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      if (isPointerDown && !pickedUp) startPickup(downX, downY);
+    }, 190);
+  });
+
+  petBtn.addEventListener("pointermove", (e) => {
+    if (!isPointerDown || e.pointerId !== pointerId) return;
+    if (!pickedUp) {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 8) {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+        startPickup(e.clientX, e.clientY);
+      }
+      return;
+    }
+    const dx = e.clientX - lastDragX;
+    lastDragX = e.clientX;
+    dragVx = dragVx * 0.55 + dx * 0.45;
+    x = clampX(e.clientX - petWidth() / 2);
+    if (!reduceMotion) {
+      const desiredLift = Math.max(
+        28,
+        Math.min(window.innerHeight - petWidth() - 24, window.innerHeight - 12 - petWidth() / 2 - e.clientY)
+      );
+      lift = desiredLift;
+      dangle = Math.max(-22, Math.min(22, -dragVx * 1.6));
+      if (Math.abs(dx) > 1.5) facing = dx < 0 ? 180 : 0;
+    }
+    applyTransform();
+  });
+
+  function onPetPointerEnd(e) {
+    if (!isPointerDown || e.pointerId !== pointerId) return;
+    isPointerDown = false;
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+    try {
+      if (petBtn.hasPointerCapture(e.pointerId)) petBtn.releasePointerCapture(e.pointerId);
+    } catch { /* noop */ }
+    if (pickedUp) {
+      pickedUp = false;
+      suppressNextClick = true;
+      setTimeout(() => { suppressNextClick = false; }, 350);
+      releaseDrop();
+    }
+  }
+
+  petBtn.addEventListener("pointerup", onPetPointerEnd);
+  petBtn.addEventListener("pointercancel", onPetPointerEnd);
+  petBtn.addEventListener("contextmenu", (e) => e.preventDefault());
   petBtn.addEventListener("click", handlePetClick);
   if (ballEl) ballEl.addEventListener("click", throwBall);
 
   if (finePointer) {
     petBtn.addEventListener("pointerenter", () => {
-      if (state === "hidden" || state === "sleep") return;
+      if (state === "hidden" || state === "sleep" || state === "held" || state === "fall" || state === "land") return;
       hoverTimer = setTimeout(() => {
-        if (state === "hidden" || state === "sleep") return;
+        if (state === "hidden" || state === "sleep" || state === "held" || state === "fall" || state === "land") return;
         frameState.eyes = "happy";
         draw();
         window.SFX?.pet?.purr(1.2);
         spawnParticle("♥", "heart");
         showBubble("*purrs*... wait, I'm a dog");
         setTimeout(() => {
-          if (state !== "happy" && state !== "sleep") {
+          if (state !== "happy" && state !== "sleep" && state !== "held") {
             frameState.eyes = "open";
             draw();
           }
@@ -638,7 +936,7 @@
     });
 
     document.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || state === "hidden") return;
+      if (e.pointerType !== "mouse" || state === "hidden" || state === "held" || state === "fall" || state === "land") return;
       lastInputMs = Date.now();
       lastCursorX = e.clientX;
       if (state === "sleep" || state === "sit") wakeUp(false);
@@ -651,7 +949,7 @@
 
   if (!finePointer && !reduceMotion) {
     document.addEventListener("pointerup", (e) => {
-      if (e.pointerType === "mouse" || state === "hidden" || ballFetching) return;
+      if (e.pointerType === "mouse" || state === "hidden" || state === "held" || state === "fall" || state === "land" || ballFetching) return;
       if (e.target?.closest("#pet, #pet-ball")) return;
       lastInputMs = Date.now();
       if (state === "sleep" || state === "sit") wakeUp(false);
@@ -692,7 +990,7 @@
 
   // Idle monitor (sit at 9s, play offer at 12s, sleep at 28s)
   setInterval(() => {
-    if (document.hidden || state === "hidden" || ballFetching) return;
+    if (document.hidden || state === "hidden" || state === "held" || state === "fall" || state === "land" || ballFetching) return;
     const idleMs = Date.now() - lastInputMs;
     if (idleMs > 28000 && state !== "sleep") {
       enterSleep();
@@ -808,7 +1106,8 @@
     },
     pet: handlePetClick,
     say: showBubble,
-    getState: () => state
+    getState: () => state,
+    getLift: () => Math.round(lift)
   };
 
   // Arrive cleanly 1200ms after load

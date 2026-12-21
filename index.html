@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090A0D">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild4">
+  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild5">
   <link rel="manifest" href="manifest.webmanifest">
 
   <meta property="og:type" content="website">
@@ -25,10 +25,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=wild4">
-  <script src="sound.js?v=wild4" defer></script>
-  <script src="pet.js?v=wild4" defer></script>
-  <script src="app.js?v=wild4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=wild5">
+  <script src="sound.js?v=wild5" defer></script>
+  <script src="pet.js?v=wild5" defer></script>
+  <script src="app.js?v=wild5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -515,7 +515,7 @@
   <!-- BYTE: interactive 16x16 pixel speed pup -->
   <div id="pet" class="pet" data-state="hidden" data-visible="false">
     <div id="pet-bubble" class="pet-bubble" aria-hidden="true"></div>
-    <button id="pet-btn" type="button" class="pet-btn" aria-label="BYTE, the pixel speed pup. Pet me.">
+    <button id="pet-btn" type="button" class="pet-btn" aria-label="BYTE, the pixel speed pup. Tap to pet, or hold and drag to pick up.">
       <canvas id="pet-canvas" class="pet-canvas" width="16" height="16"></canvas>
     </button>
     <span class="pet-shadow" aria-hidden="true"></span>
@@ -559,6 +559,10 @@
       <button id="cmd-sound" type="button" class="cmd-item">
         <span>&gt; Toggle sound + melody</span>
         <span>AUDIO</span>
+      </button>
+      <button id="cmd-music" type="button" class="cmd-item">
+        <span>&gt; Toggle looping background music</span>
+        <span>MUSIC</span>
       </button>
       <button id="cmd-pad" type="button" class="cmd-item">
         <span>&gt; Toggle breathing ambient pad</span>

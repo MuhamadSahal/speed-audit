@@ -552,7 +552,7 @@
               bp.Q.value = 3;
               const env = ac.createGain();
               env.gain.setValueAtTime(0.0001, t);
-              env.gain.linearRampToValueAtTime(0.07, t + 0.004);
+              env.gain.linearRampToValueAtTime(0.14, t + 0.004);
               env.gain.exponentialRampToValueAtTime(0.0001, t + 0.134);
               osc.connect(bp);
               bp.connect(env);

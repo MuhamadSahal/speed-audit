@@ -1874,9 +1874,34 @@ html.js-reveal [data-reveal].is-in {
   border: 0;
   cursor: pointer;
   pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   transform-origin: center bottom;
-  transform: translateY(var(--hop, 0px)) rotateY(var(--flip, 0deg));
+  transform: translateY(var(--hop, 0px)) rotate(var(--dangle, 0deg)) rotateY(var(--flip, 0deg));
   transition: transform 180ms var(--ease-snap);
+}
+
+.pet-btn.is-held {
+  cursor: grabbing;
+  transition: none;
+}
+
+.pet-btn.is-falling {
+  transition: none;
+}
+
+.pet-btn.is-held .pet-canvas {
+  animation: hw-pet-dangle 380ms ease-in-out infinite;
+}
+
+.pet-btn.is-falling .pet-canvas {
+  animation: none;
+  transform: scale(0.86, 1.16);
+}
+
+.pet-btn.is-splat .pet-canvas {
+  animation: hw-pet-splat 420ms var(--ease-snap);
 }
 
 .pet-btn:focus-visible {
@@ -1935,7 +1960,7 @@ html.js-reveal [data-reveal].is-in {
 
 .pet-bubble {
   position: absolute;
-  inset-block-end: calc(100% + 10px);
+  inset-block-end: calc(100% + 10px + var(--lift, 0px));
   inset-inline-start: 0;
   padding: 0.35rem 0.6rem;
   max-inline-size: 210px;
@@ -1953,6 +1978,22 @@ html.js-reveal [data-reveal].is-in {
   transform: scale(0.6) translateY(6px);
   transform-origin: left bottom;
   transition: opacity 150ms var(--ease), transform 180ms var(--ease-snap);
+}
+
+.pet-bubble.is-below {
+  inset-block-end: auto;
+  inset-block-start: calc(100% + 10px - var(--lift, 0px));
+  transform-origin: left top;
+}
+
+.pet-bubble.is-below::after {
+  inset-block-start: auto;
+  inset-block-end: 100%;
+  border-inline-end: 0;
+  border-block-end: 0;
+  border-inline-start: 2px solid #090a0d;
+  border-block-start: 2px solid #090a0d;
+  transform: translateY(4px) rotate(45deg);
 }
 
 .pet-bubble.is-right {
@@ -2032,6 +2073,16 @@ html.js-reveal [data-reveal].is-in {
   color: var(--mint);
 }
 
+.pet-particle.is-note {
+  color: var(--orange-ink);
+}
+
+.pet-particle.is-dust {
+  color: #cbc4b6;
+  font-size: 11px;
+  animation: hw-pet-dust 520ms var(--ease-snap) forwards;
+}
+
 @media (max-width: 40em) {
   .pet-btn {
     inline-size: 48px;
@@ -2096,6 +2147,30 @@ html.js-reveal [data-reveal].is-in {
   100% {
     opacity: 0;
     transform: translate3d(var(--dx, 0px), -42px, 0) scale(1.1);
+  }
+}
+
+@keyframes hw-pet-dangle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes hw-pet-splat {
+  0% { transform: scale(1, 1); }
+  22% { transform: scale(1.38, 0.6); }
+  58% { transform: scale(0.9, 1.14); }
+  82% { transform: scale(1.06, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes hw-pet-dust {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 18px), -12px, 0) scale(0.35);
   }
 }
 

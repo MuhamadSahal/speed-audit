@@ -429,6 +429,7 @@
   const fixAllCmd = document.getElementById("cmd-fix-all");
   const copyEmailCmd = document.getElementById("cmd-copy-email");
   const soundCmd = document.getElementById("cmd-sound");
+  const musicCmd = document.getElementById("cmd-music");
   const padCmd = document.getElementById("cmd-pad");
   const petCmd = document.getElementById("cmd-pet");
   const fetchCmd = document.getElementById("cmd-fetch");
@@ -545,6 +546,16 @@
       if (auditOut) {
         auditOut.hidden = false;
         auditOut.textContent = "Audio synthesizer: " + (window.SFX?.isOn() ? "ON (C Lydian)" : "OFF");
+      }
+    });
+  }
+  if (musicCmd) {
+    musicCmd.addEventListener("click", () => {
+      const next = !(window.SFX?.isMusicOn?.() ?? true);
+      window.SFX?.setMusic(next);
+      if (auditOut) {
+        auditOut.hidden = false;
+        auditOut.textContent = "Looping background music: " + (next ? "ON (C Lydian)" : "OFF");
       }
     });
   }
