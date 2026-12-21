@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="text-scale" content="scale">
-  <title>SpeedFix Audit | 24-Hour Web Speed &amp; Accessibility Audit ($99)</title>
-  <meta name="description" content="Fix slow mobile LCP, layout shifts, and WCAG 2.1 AA accessibility gaps in 24 hours. Flat $99 audit of up to 3 pages with copy-paste fixes or a GitHub Pull Request.">
+  <title>SPEEDFIX // LAB | Sub-Second Web Speed &amp; Accessibility Audit ($99)</title>
+  <meta name="description" content="Precision 24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages. Interactive LCP telemetry console, exact code patches, or direct GitHub PR for $99 flat.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0b1526">
+  <meta name="theme-color" content="#090A0D">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=wild1">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
-  <meta property="og:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
-  <meta property="og:description" content="Four-part LCP waterfall diagnosis and WCAG 2.1 AA audit across up to 3 pages, delivered with copy-paste code patches or a direct GitHub PR.">
-  <meta property="og:site_name" content="SpeedFix Audit">
+  <meta property="og:title" content="SPEEDFIX // LAB: Sub-Second or Refunded ($99 Flat)">
+  <meta property="og:description" content="24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages. Interactive LCP telemetry, copy-paste patches, or direct GitHub PR.">
+  <meta property="og:site_name" content="SPEEDFIX // LAB">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
-  <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
+  <meta name="twitter:title" content="SPEEDFIX // LAB: Sub-Second or Refunded ($99 Flat)">
+  <meta name="twitter:description" content="24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages. Full refund unless 3+ measurable fixes are found.">
 
-  <link rel="stylesheet" href="styles.css?v=5b">
-  <script src="app.js?v=5b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="styles.css?v=wild1">
+  <script src="app.js?v=wild1" defer></script>
 
   <script type="application/ld+json">
   {
@@ -29,8 +33,8 @@
     "@graph": [
       {
         "@type": "Service",
-        "name": "SpeedFix 24-Hour Web Speed & Accessibility Audit",
-        "description": "Fixed-price technical audit of up to 3 web pages covering Core Web Vitals (LCP, CLS, INP) and WCAG 2.1 AA accessibility, delivered with copy-paste HTML/CSS/JS patches or a direct GitHub Pull Request within 24 hours.",
+        "name": "SPEEDFIX // LAB 24-Hour Web Speed & Accessibility Audit",
+        "description": "Fixed-price technical audit of up to 3 web pages covering Core Web Vitals (LCP, CLS, INP) and WCAG 2.1 AA accessibility, delivered with code patches or a direct GitHub Pull Request within 24 hours.",
         "url": "https://muhamadsahal.github.io/speed-audit/",
         "provider": {
           "@type": "Person",
@@ -95,16 +99,18 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#0b1526"/>
-          <path d="M36 10 16 35h14l-2 19 20-25H34l2-19z" fill="#5eead4"/>
+          <rect width="64" height="64" fill="#090A0D"/>
+          <rect x="3" y="3" width="58" height="58" fill="none" stroke="#FF4D00" stroke-width="3"/>
+          <path d="M36 11 16 35h14l-2 18 20-24H34l2-18z" fill="#FF4D00"/>
         </svg>
-        <span>SpeedFix Audit</span>
+        <span>SPEEDFIX <span class="brand-slash">//</span> LAB</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#findings" class="nav-hide-sm">What we catch</a>
-        <a href="#deliverables" class="nav-hide-sm">Included</a>
+        <a href="#findings" class="nav-hide-sm">Autopsy</a>
+        <a href="#process" class="nav-hide-sm">Process</a>
+        <a href="#book" class="nav-hide-sm">Ticket</a>
         <a href="#faq">FAQ</a>
-        <a href="#book" class="nav-cta">Get started</a>
+        <button id="cmd-open" type="button" class="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog">⌘K</button>
       </nav>
     </div>
   </header>
@@ -112,85 +118,161 @@
   <main id="main-content">
     <section id="top" class="hero">
       <div class="container">
-        <h1 id="hero-heading" class="hero-title" tabindex="-1">Faster mobile load. Zero accessibility blockers.</h1>
-        <p class="hero-copy">
-          24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages, delivered with exact code fixes or a direct GitHub PR.
-        </p>
-        <div class="hero-actions">
-          <a href="#book" class="btn-primary">Book your audit</a>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report <span class="sr-only">(opens in new tab)</span></a>
+        <div class="hero-top">
+          <h1 id="hero-heading" class="hero-title" tabindex="-1">
+            Sub-second<br><span class="hero-title-accent">or refunded.</span>
+          </h1>
+          <div class="hero-bar">
+            <p class="hero-manifesto">
+              24-hour Core Web Vitals and WCAG 2.1 AA diagnostic instrument for up to 3 pages. Exact code patches or a direct GitHub PR, flat $99.
+            </p>
+            <div class="hero-actions">
+              <a href="#book" class="btn-signal">Book the $99 Audit</a>
+              <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="btn-ghost" target="_blank" rel="noopener noreferrer">Sample Report <span class="sr-only">(opens in new tab)</span></a>
+            </div>
+          </div>
         </div>
 
-        <div class="stage-wrap">
-          <div id="wf-stage" class="stage" data-mode="before">
-            <div class="stage-top">
-              <div class="wf-summary">
-                <strong id="wf-total" class="wf-total">4.6 s</strong>
-                <span id="wf-verdict" class="wf-verdict is-warn">Poor mobile LCP</span>
+        <div id="console" class="console-wrap">
+          <div class="console" role="region" aria-label="Interactive LCP diagnostic console">
+            <!-- Left Rack: 4 Tactile Hardware Breaker Switches -->
+            <div class="console-rack spotlight">
+              <div class="rack-header">
+                <span>BREAKERS // 4 MODULES</span>
+                <div class="rack-controls">
+                  <button id="btn-sound" type="button" class="hw-mini-btn" aria-pressed="false">SFX: OFF</button>
+                  <button id="btn-master" type="button" class="hw-mini-btn is-master" aria-pressed="false">Fix all</button>
+                </div>
               </div>
-              <div class="segmented" role="tablist" aria-label="Compare before and after fixes">
-                <button id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="wf-panel" data-mode="before">Before fixes</button>
-                <button id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="wf-panel" tabindex="-1" data-mode="after">After fixes</button>
+
+              <div class="switch-list">
+                <button type="button" class="breaker" role="switch" aria-checked="false" data-sw="sw1">
+                  <span class="led" aria-hidden="true"></span>
+                  <span class="breaker-copy">
+                    <span class="breaker-id">SW-01 // LCP PRIORITY</span>
+                    <span class="breaker-name">Eager AVIF hero + fetchpriority</span>
+                    <span class="breaker-gain">-2,040 ms mobile LCP</span>
+                  </span>
+                  <span class="toggle-rail" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                </button>
+
+                <button type="button" class="breaker" role="switch" aria-checked="false" data-sw="sw2">
+                  <span class="led" aria-hidden="true"></span>
+                  <span class="breaker-copy">
+                    <span class="breaker-id">SW-02 // MAIN THREAD</span>
+                    <span class="breaker-name">Defer blocking &lt;head&gt; scripts</span>
+                    <span class="breaker-gain">-760 ms render · INP 110 ms</span>
+                  </span>
+                  <span class="toggle-rail" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                </button>
+
+                <button type="button" class="breaker" role="switch" aria-checked="false" data-sw="sw3">
+                  <span class="led" aria-hidden="true"></span>
+                  <span class="breaker-copy">
+                    <span class="breaker-id">SW-03 // GEOMETRY</span>
+                    <span class="breaker-name">Intrinsic width &amp; height</span>
+                    <span class="breaker-gain">CLS 0.19 -> 0.01</span>
+                  </span>
+                  <span class="toggle-rail" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                </button>
+
+                <button type="button" class="breaker" role="switch" aria-checked="false" data-sw="sw4">
+                  <span class="led" aria-hidden="true"></span>
+                  <span class="breaker-copy">
+                    <span class="breaker-id">SW-04 // A11Y</span>
+                    <span class="breaker-name">Contrast, labels &amp; focus rings</span>
+                    <span class="breaker-gain">7 -> 0 WCAG AA errors</span>
+                  </span>
+                  <span class="toggle-rail" aria-hidden="true"><span class="toggle-thumb"></span></span>
+                </button>
               </div>
             </div>
 
-            <div id="wf-panel" role="tabpanel" aria-labelledby="tab-before">
-              <output id="wf-live" class="sr-only" aria-live="polite"></output>
-              <p id="wf-caption" class="wf-caption">Illustrative unoptimized SaaS hero: lazy-loaded PNG, blocking scripts, missing dimensions.</p>
-              <noscript>
-                <p class="wf-noscript">JavaScript is disabled. After applying patches, target mobile LCP drops from 4.6 s (Poor) to 1.8 s (Good), CLS drops from 0.19 to 0.01, and WCAG 2.1 AA critical errors drop from 7 to 0.</p>
-              </noscript>
+            <!-- Right Screen: Live Oscilloscope Telemetry -->
+            <div class="console-screen spotlight">
+              <output id="console-live" class="sr-only" aria-live="polite"></output>
+              <div class="screen-header">
+                <span>TELEMETRY // ILLUSTRATIVE SAAS BASELINE</span>
+                <span id="sim-note">0/4 ACTIVE</span>
+              </div>
 
-              <div class="wf-scale-wrap">
-                <div class="wf-axis" aria-hidden="true">
-                  <span>0 s</span>
-                  <span class="wf-axis-good">2.5 s Good</span>
-                  <span>4.6 s</span>
+              <div class="readout-row">
+                <div>
+                  <div id="lcp-readout" class="lcp-big">4.60 s</div>
+                  <div id="lcp-status" class="lcp-status">FAIL // EXCEEDS 2.5 S GOOD THRESHOLD</div>
                 </div>
-                <div class="wf-bars">
-                  <div class="wf-threshold-line" aria-hidden="true"></div>
-                  <div id="wf-row-ttfb" class="wf-row">
-                    <span class="wf-label">TTFB</span>
-                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                    <span class="wf-meta"><span class="wf-val">620 ms</span><span class="wf-share">13%</span></span>
+                <div class="mini-kpis">
+                  <div class="mini-kpi">
+                    <span class="mini-kpi-label">CLS</span>
+                    <span id="kpi-cls" class="mini-kpi-val">0.19</span>
                   </div>
-                  <div id="wf-row-delay" class="wf-row">
-                    <span class="wf-label">Resource load delay</span>
-                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                    <span class="wf-meta"><span class="wf-val">1,420 ms</span><span class="wf-share">31%</span></span>
+                  <div class="mini-kpi">
+                    <span class="mini-kpi-label">INP</span>
+                    <span id="kpi-inp" class="mini-kpi-val">260 ms</span>
                   </div>
-                  <div id="wf-row-load" class="wf-row">
-                    <span class="wf-label">Download duration</span>
-                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                    <span class="wf-meta"><span class="wf-val">1,680 ms</span><span class="wf-share">37%</span></span>
-                  </div>
-                  <div id="wf-row-render" class="wf-row">
-                    <span class="wf-label">Element render delay</span>
-                    <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
-                    <span class="wf-meta"><span class="wf-val">880 ms</span><span class="wf-share">19%</span></span>
+                  <div class="mini-kpi">
+                    <span class="mini-kpi-label">WCAG</span>
+                    <span id="kpi-wcag" class="mini-kpi-val">7 err</span>
                   </div>
                 </div>
               </div>
 
-              <div class="wf-bottom">
-                <div class="wf-kpis">
-                  <div>
-                    <span class="wf-kpi-label">CLS</span>
-                    <span class="wf-metric-val is-warn" data-metric="cls">0.19</span>
+              <noscript>
+                <p class="lcp-status">JavaScript is off. Flipping all 4 fixes moves mobile LCP from 4.60 s to 1.80 s, CLS to 0.01, and WCAG errors to 0.</p>
+              </noscript>
+
+              <div class="scope-wrap">
+                <div class="scope-axis" aria-hidden="true">
+                  <span>0.0 s</span>
+                  <span class="scope-good">2.5 s Good</span>
+                  <span>4.6 s</span>
+                </div>
+                <div class="scope-bars">
+                  <div class="scope-laser" aria-hidden="true"></div>
+                  <div id="scope-ttfb" class="scope-row">
+                    <span class="scope-label">TTFB</span>
+                    <span class="scope-track" aria-hidden="true"><span class="scope-fill"></span></span>
+                    <span class="scope-meta">620 ms · 13%</span>
                   </div>
-                  <div>
-                    <span class="wf-kpi-label">INP</span>
-                    <span class="wf-metric-val is-warn" data-metric="inp">260 ms</span>
+                  <div id="scope-delay" class="scope-row">
+                    <span class="scope-label">Load delay</span>
+                    <span class="scope-track" aria-hidden="true"><span class="scope-fill"></span></span>
+                    <span class="scope-meta">1,420 ms · 31%</span>
                   </div>
-                  <div>
-                    <span class="wf-kpi-label">WCAG AA</span>
-                    <span class="wf-metric-val is-warn" data-metric="wcag">7 critical</span>
+                  <div id="scope-load" class="scope-row">
+                    <span class="scope-label">Download</span>
+                    <span class="scope-track" aria-hidden="true"><span class="scope-fill"></span></span>
+                    <span class="scope-meta">1,680 ms · 37%</span>
+                  </div>
+                  <div id="scope-render" class="scope-row">
+                    <span class="scope-label">Render delay</span>
+                    <span class="scope-track" aria-hidden="true"><span class="scope-fill"></span></span>
+                    <span class="scope-meta">880 ms · 19%</span>
                   </div>
                 </div>
-                <div class="wf-code-box">
-                  <p id="wf-code-title" class="wf-code-title">Before: delays hero discovery and blocks first paint</p>
-                  <pre><code id="wf-code">&lt;script src="/assets/ui-bundle.js"&gt;&lt;/script&gt;
-&lt;img src="/hero.png" loading="lazy"&gt;</code></pre>
+              </div>
+
+              <div class="console-lower">
+                <div class="sim-viewport" aria-hidden="true">
+                  <div class="sim-chrome">
+                    <span>SIM // 390PX</span>
+                    <span>HERO PREVIEW</span>
+                  </div>
+                  <div id="sim-hero" class="sim-hero is-shifted">
+                    <div class="sim-lines">
+                      <span class="sim-h1"></span>
+                      <span class="sim-p"></span>
+                      <span class="sim-btn"></span>
+                    </div>
+                    <div id="sim-img" class="sim-img-slot is-shifted">PNG · LAZY</div>
+                  </div>
+                </div>
+                <div class="patch-box">
+                  <div id="patch-title" class="patch-title">LIVE PATCH DIFF // FLIP SWITCHES TO APPLY</div>
+                  <pre><code id="patch-code">- &lt;img src="/hero.png" loading="lazy"&gt;
+- &lt;script src="/ui.js"&gt;&lt;/script&gt;
+- /* no intrinsic width/height -&gt; CLS 0.19 */
+- .muted { color: #9ca3af; } /* 2.54:1 FAIL */</code></pre>
                 </div>
               </div>
             </div>
@@ -199,193 +281,192 @@
       </div>
     </section>
 
-    <section id="findings" class="section section-alt">
+    <!-- EXPOSED ARCHITECTURAL BENTO "AUTOPSY ROOM" -->
+    <section id="findings" class="section-dark">
       <div class="container">
-        <h2 class="section-heading">Real bugs we routinely catch in the first 10 minutes.</h2>
-        <p class="section-intro">
-          Automated scorecards dump dozens of generic warnings. We inspect the live DOM, network waterfall, and mobile viewport to isolate the exact defects hurting conversions and usability.
-        </p>
+        <div class="section-head">
+          <h2 class="section-title">The autopsy room.</h2>
+          <p class="section-sub">
+            Six structural defects we isolate directly in your live DOM, network waterfall, and mobile viewport before automated scorecards even finish spinning.
+          </p>
+        </div>
 
-        <div class="findings-grid">
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
-            </span>
-            <h3>Oversized hero images</h3>
-            <p>
-              Uncompressed hero assets, mismatched responsive image sizes, or above-the-fold images set to lazy load without priority hints.
-            </p>
+        <div class="bento-grid">
+          <article class="bento-cell is-wide spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="260" height="76" viewBox="0 0 260 76" fill="none">
+                <rect x="8" y="8" width="244" height="60" stroke="#FF4D00" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <rect x="92" y="20" width="76" height="36" stroke="#00E599" stroke-width="2" fill="#0b241d"/>
+                <text x="130" y="42" text-anchor="middle" fill="#00E599" font-family="monospace" font-size="10">72PX SLOT</text>
+                <text x="18" y="22" fill="#FF6320" font-family="monospace" font-size="10">3840PX PAYLOAD</text>
+                <path d="M92 38H14M168 38H246" stroke="#FF4D00" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <h3>Oversized &amp; lazy-loaded hero media</h3>
+            <p>Uncompressed images, mismatched responsive sizes, and above-the-fold LCP heroes mistakenly marked lazy without priority hints.</p>
           </article>
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </span>
-            <h3>Broken prefetches</h3>
-            <p>
-              Navigation links triggering silent 404 prefetches, unpostered hero videos delaying first frame, and aborted third-party requests.
-            </p>
+
+          <article class="bento-cell is-wide spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="260" height="76" viewBox="0 0 260 76" fill="none">
+                <path d="M10 56 H80 L94 22 L106 60 L118 14 L132 56 H250" stroke="#00E599" stroke-width="2"/>
+                <path d="M94 22 L106 60 L118 14" stroke="#FF4D5A" stroke-width="2.5"/>
+                <rect x="138" y="16" width="96" height="22" fill="#2a1114" stroke="#FF4D5A" stroke-width="1"/>
+                <text x="186" y="31" text-anchor="middle" fill="#FF4D5A" font-family="monospace" font-size="10">HTTP 404</text>
+              </svg>
+            </div>
+            <h3>Silent 404 prefetches &amp; stalls</h3>
+            <p>Broken prefetch links, unpostered hero videos delaying first frame, and aborted third-party requests clogging mobile startup.</p>
           </article>
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
-            </span>
-            <h3>Mobile layout overlaps</h3>
-            <p>
-              Sticky bars covering interactive controls, horizontal overflow on narrow screens, and clipped code or form elements.
-            </p>
+
+          <article class="bento-cell spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="180" height="76" viewBox="0 0 180 76" fill="none">
+                <rect x="52" y="6" width="76" height="64" rx="4" stroke="#9da4b4" stroke-width="1.5"/>
+                <rect x="60" y="38" width="60" height="16" fill="#0b241d" stroke="#00E599" stroke-width="1.2"/>
+                <rect x="52" y="48" width="76" height="22" fill="#2a140b" fill-opacity="0.92" stroke="#FF4D00" stroke-width="1.5"/>
+                <text x="90" y="62" text-anchor="middle" fill="#FF6320" font-family="monospace" font-size="8">COLLISION</text>
+              </svg>
+            </div>
+            <h3>Mobile overlap &amp; clipping</h3>
+            <p>Sticky bars swallowing CTAs, horizontal scroll leaks at 360px, and clipped code or form controls.</p>
           </article>
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg>
-            </span>
-            <h3>Broken heading hierarchy</h3>
-            <p>
-              Missing main landmarks, empty H1 elements, or heading levels skipping directly from H1 to H3 and breaking screen-reader navigation.
-            </p>
+
+          <article class="bento-cell spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="180" height="76" viewBox="0 0 180 76" fill="none">
+                <rect x="18" y="10" width="44" height="18" stroke="#00E599" stroke-width="1.5"/>
+                <text x="40" y="23" text-anchor="middle" fill="#00E599" font-family="monospace" font-size="10">H1</text>
+                <path d="M62 19 H84 V56 H102" stroke="#FF4D5A" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="102" y="47" width="60" height="18" stroke="#FF4D5A" stroke-width="1.5"/>
+                <text x="132" y="60" text-anchor="middle" fill="#FF4D5A" font-family="monospace" font-size="10">H3 SKIP</text>
+                <text x="115" y="23" fill="#5b6275" font-family="monospace" font-size="9">NO H2</text>
+              </svg>
+            </div>
+            <h3>Broken DOM hierarchy</h3>
+            <p>Missing main landmarks, empty H1 elements, and skipped heading levels that disorient screen readers.</p>
           </article>
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
-            </span>
-            <h3>Unlabeled inputs and buttons</h3>
-            <p>
-              Signup and newsletter inputs using placeholder text without labels, plus icon-only buttons and links lacking accessible names.
-            </p>
+
+          <article class="bento-cell spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="180" height="76" viewBox="0 0 180 76" fill="none">
+                <rect x="14" y="16" width="152" height="22" stroke="#FF4D5A" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <text x="24" y="31" fill="#7c8497" font-family="monospace" font-size="9">placeholder="email"</text>
+                <rect x="14" y="48" width="152" height="20" stroke="#00E599" stroke-width="1.5"/>
+                <text x="24" y="62" fill="#00E599" font-family="monospace" font-size="9">&lt;label for="e"&gt;OK&lt;/label&gt;</text>
+              </svg>
+            </div>
+            <h3>Ghost labels &amp; silent icons</h3>
+            <p>Placeholder-only inputs and icon-only buttons or social links lacking programmatic accessible names.</p>
           </article>
-          <article class="finding">
-            <span class="icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </span>
-            <h3>Blocking CSS and shifts</h3>
-            <p>
-              Render-blocking head stylesheets, synchronous scripts, and images lacking explicit width and height attributes that cause layout shifts.
-            </p>
+
+          <article class="bento-cell spotlight">
+            <div class="bento-diagram" aria-hidden="true">
+              <svg width="180" height="76" viewBox="0 0 180 76" fill="none">
+                <rect x="20" y="12" width="140" height="14" fill="#1d222e" stroke="#9da4b4" stroke-width="1"/>
+                <rect x="20" y="46" width="140" height="18" fill="#2a140b" stroke="#FF4D00" stroke-width="1.5"/>
+                <path d="M90 26 V44 M84 38 L90 44 L96 38" stroke="#FF4D00" stroke-width="2"/>
+                <text x="90" y="59" text-anchor="middle" fill="#FF6320" font-family="monospace" font-size="9">CLS +0.19</text>
+              </svg>
+            </div>
+            <h3>Render blocks &amp; shifts</h3>
+            <p>Synchronous head scripts, unsplit stylesheets, and images missing width and height attributes.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="deliverables" class="section">
+    <!-- STARK POLARITY FLIP: ARCHITECTURAL BONE PAPER -->
+    <section id="process" class="section-bone">
       <div class="container">
-        <h2 class="section-heading">Actionable code fixes, not a wall of jargon.</h2>
-        <div class="deliverables-grid">
-          <article class="deliverable">
-            <h3>Four-part LCP waterfall diagnosis</h3>
-            <p>
-              Separates TTFB, resource load delay, download duration, and render delay so you fix the true bottleneck instead of optimizing the wrong file.
-            </p>
-          </article>
-          <article class="deliverable">
-            <h3>WCAG 2.1 AA scan across 3 pages</h3>
-            <p>
-              Checks contrast ratios, keyboard focus visibility, tap target sizing, semantic landmarks, form labels, and image alt coverage on desktop and mobile.
-            </p>
-          </article>
-          <article class="deliverable">
-            <h3>Google Doc report or GitHub PR</h3>
-            <p>
-              Receive a prioritized Google Doc with ready-to-apply patches for your stack. If your repository is on GitHub, we can submit a clean PR directly.
-            </p>
-          </article>
+        <div class="section-head">
+          <h2 class="section-title">24-hour protocol.</h2>
+          <p class="section-sub">
+            Zero retainers. Zero discovery calls. Straight from live URL to shippable code fixes inside one day.
+          </p>
+        </div>
+
+        <div class="protocol-grid">
+          <div class="protocol-step">
+            <span class="protocol-code">01 // INTAKE</span>
+            <h3>Pay flat, send URLs</h3>
+            <p>Complete $99 PayPal checkout and drop up to 3 page URLs in the note or email them to <a href="mailto:sahalannabil2525@gmail.com" class="bone-link">sahalannabil2525@gmail.com</a>.</p>
+          </div>
+          <div class="protocol-step">
+            <span class="protocol-code">02 // AUTOPSY</span>
+            <h3>Live trace &amp; DOM audit</h3>
+            <p>Full desktop (1280x800) and mobile (390x844) load waterfall, layout inspection, and WCAG 2.1 AA accessibility pass.</p>
+          </div>
+          <div class="protocol-step">
+            <span class="protocol-code">03 // SHIP + VERIFY</span>
+            <h3>Patches, PR &amp; re-check</h3>
+            <p>Receive a structured Google Doc with drop-in fixes (or an optional GitHub PR), plus one complimentary verification pass once live.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="process" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading">From slow landing page to shipped patches in 24 hours.</h2>
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Send your URLs</h3>
-            <p>
-              Pay $99 flat via PayPal and paste up to 3 URLs in the checkout note, or email them to <a class="inline-link" href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>.
-            </p>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Technical audit</h3>
-            <p>
-              We trace load timing, inspect responsive layouts on desktop and mobile, and check accessibility barriers across every audited page.
-            </p>
-          </li>
-          <li class="step-item">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Patches and re-check</h3>
-            <p>
-              Ship the fixes (or merge our PR), reply once live, and get a complimentary verification pass confirming the improvements.
-            </p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="book" class="section">
-      <div class="container book-wrap">
-        <div class="book-grid">
-          <div>
-            <h2 class="section-heading">One flat fee. Built for founders and small teams.</h2>
-            <p class="section-intro">
-              Hands-on speed and accessibility engineering with zero agency retainer or discovery calls. This page runs the same standard: zero external fonts or trackers, WCAG AAA contrast across every text pair, and a compact static bundle.
-            </p>
-            <ul class="checklist">
-              <li>Up to 3 pages audited (desktop 1280x800 and mobile 390x844)</li>
+    <!-- COLLECTIBLE $99 CALIBRATION TICKET -->
+    <section id="book" class="section-bone">
+      <div class="container ticket-wrap">
+        <div class="ticket">
+          <div class="ticket-main">
+            <div class="ticket-serial">CALIBRATION TICKET // 24H-TURNAROUND</div>
+            <h2 class="ticket-title">One flat fee. Ship faster tomorrow.</h2>
+            <ul class="ticket-list">
+              <li>Up to 3 pages audited across desktop and mobile viewports</li>
               <li>Prioritized Google Doc report ranked by impact and effort</li>
-              <li>Ready-to-ship patches tailored to your HTML, CSS, and JS</li>
-              <li>Optional GitHub Pull Request for static, React, Next.js, or Astro repos</li>
-              <li>One complimentary re-verification pass after deployment</li>
+              <li>Drop-in HTML, CSS, and JS patches tailored to your stack</li>
+              <li>Optional GitHub Pull Request (static, React, Next.js, Astro)</li>
+              <li>One complimentary verification pass after you deploy</li>
             </ul>
           </div>
 
-          <aside class="price-panel" aria-label="Audit pricing and checkout">
-            <p class="price-anchor">Typical audits cost $500 to $2,000+</p>
-            <p class="price-amount">$99 <span class="price-unit">flat</span></p>
-            <p class="price-sub">Up to 3 pages delivered in 24 hours. Full refund unless we find 3+ measurable speed bottlenecks, broken requests, or WCAG A/AA blockers.</p>
-            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal <span class="sr-only">(opens in new tab)</span></a>
-            <div class="copy-row">
-              <p class="copy-hint">Prefer zero risk upfront? Email your URL for a free 2-minute sanity check first.</p>
-              <button id="copy-email-btn" type="button" class="btn-copy-link" data-email="sahalannabil2525@gmail.com">Copy email address</button>
+          <aside class="ticket-stub" aria-label="Audit checkout">
+            <p class="ticket-anchor">TYPICAL AUDITS: $500 TO $2,000+</p>
+            <p class="ticket-price">$99 <span>FLAT</span></p>
+            <p class="ticket-guarantee">
+              Full refund unless we uncover 3+ measurable speed bottlenecks, broken requests, or WCAG 2.1 A/AA blockers.
+            </p>
+            <a href="https://www.paypal.me/sahal25/99USD" class="btn-signal" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal <span class="sr-only">(opens in new tab)</span></a>
+            <div class="copy-block">
+              <p class="copy-hint">Prefer zero risk first? Email your URL for a free 2-minute sanity check.</p>
+              <button id="copy-email-btn" type="button" class="copy-btn">Copy email address</button>
               <output id="copy-email-status" class="copy-status" aria-live="polite"></output>
-              <noscript><p class="wf-noscript">Email: sahalannabil2525@gmail.com</p></noscript>
+              <noscript><p class="copy-hint">Email: sahalannabil2525@gmail.com</p></noscript>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+    <!-- FAQ -->
+    <section id="faq" class="section-dark" aria-labelledby="faq-heading">
       <div class="container faq-layout">
-        <div class="faq-intro">
-          <h2 id="faq-heading" class="section-heading">Common questions</h2>
-          <p class="section-intro">
-            Clear answers before you send a URL. Inspect a complete deliverable first to see the exact depth you receive.
+        <div>
+          <h2 id="faq-heading" class="section-title">FAQ.</h2>
+          <p class="section-sub faq-sub">
+            Want to see the exact output before booking? Open the real formatted deliverable in Google Docs.
           </p>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc <span class="sr-only">(opens in new tab)</span></a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="btn-ghost faq-btn" target="_blank" rel="noopener noreferrer">Inspect Sample Doc <span class="sr-only">(opens in new tab)</span></a>
         </div>
+
         <div class="faq-list">
           <details class="faq-item" name="faq">
             <summary>Which tech stacks do you support?</summary>
-            <p>
-              Any public website works, including Next.js, React, Astro, plain HTML/CSS, Tailwind, Webflow, Framer, Shopify, and WordPress. Copy-paste patches work everywhere; direct Pull Requests are included when your repository is on GitHub.
-            </p>
+            <p>Any public website works, including Next.js, React, Astro, plain HTML/CSS, Tailwind, Webflow, Framer, Shopify, and WordPress. Copy-paste patches work everywhere; direct Pull Requests are included when your repository is on GitHub.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>What happens right after I pay on PayPal?</summary>
-            <p>
-              Send up to 3 page URLs in the PayPal note or email sahalannabil2525@gmail.com. Your 24-hour clock starts when the URLs arrive, and your completed Google Doc report arrives by email.
-            </p>
+            <p>Send up to 3 page URLs in the PayPal note or email sahalannabil2525@gmail.com. Your 24-hour clock starts when the URLs arrive, and your completed Google Doc report arrives by email.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>Do you need logins or production passwords?</summary>
-            <p>
-              No. Audits run entirely against your public live pages. If you want a Pull Request, you can optionally invite MuhamadSahal to a staging branch or repository, or simply apply the snippets yourself.
-            </p>
+            <p>No. Audits run entirely against your public live pages. If you want a Pull Request, you can optionally invite MuhamadSahal to a staging branch or repository, or simply apply the snippets yourself.</p>
           </details>
           <details class="faq-item" name="faq">
             <summary>How does the 100% guarantee work?</summary>
-            <p>
-              If we do not uncover at least 3 high-impact fixes (a measurable LCP, CLS, or INP bottleneck, broken network request, or WCAG 2.1 A/AA blocker), reply to the delivery email for a full $99 PayPal refund.
-            </p>
+            <p>If we do not uncover at least 3 high-impact fixes (a measurable LCP, CLS, or INP bottleneck, broken network request, or WCAG 2.1 A/AA blocker), reply to the delivery email for a full $99 PayPal refund.</p>
           </details>
         </div>
       </div>
@@ -394,7 +475,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>SpeedFix Audit by Sahal. Zero external fonts, trackers, or third-party scripts.</p>
+      <p>SPEEDFIX // LAB by Sahal · Built zero-framework · Press ⌘K to self-audit this page.</p>
       <div class="footer-links">
         <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report <span class="sr-only">(opens in new tab)</span></a>
         <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in new tab)</span></a>
@@ -402,5 +483,36 @@
       </div>
     </div>
   </footer>
+
+  <!-- Native Command Palette (<dialog>) -->
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-label="Command Console">
+    <div class="cmd-head">
+      <span>COMMAND CONSOLE // SPEEDFIX</span>
+      <button id="cmd-close" type="button" class="cmd-close">ESC</button>
+    </div>
+    <div class="cmd-actions">
+      <button id="cmd-self-audit" type="button" class="cmd-item">
+        <span>&gt; Run live self-audit of this page</span>
+        <span>TELEMETRY</span>
+      </button>
+      <button id="cmd-fix-all" type="button" class="cmd-item">
+        <span>&gt; Flip all 4 breakers (FIX ALL)</span>
+        <span>CONSOLE</span>
+      </button>
+      <a class="cmd-item" href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">
+        <span>&gt; Open Sample Google Doc Report</span>
+        <span>DOC</span>
+      </a>
+      <a class="cmd-item" href="#book">
+        <span>&gt; Jump to $99 Calibration Ticket</span>
+        <span>BOOK</span>
+      </a>
+      <button id="cmd-copy-email" type="button" class="cmd-item">
+        <span>&gt; Copy email (sahalannabil2525@gmail.com)</span>
+        <span>COPY</span>
+      </button>
+    </div>
+    <pre id="self-audit-out" class="self-audit-out" hidden></pre>
+  </dialog>
 </body>
 </html>
