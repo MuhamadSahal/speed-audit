@@ -140,6 +140,7 @@ svg, img, video {
 .brand {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.5rem;
   min-block-size: var(--target-size);
   padding-inline: 0.15rem;
@@ -149,6 +150,10 @@ svg, img, video {
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
+}
+
+.brand svg {
+  flex-shrink: 0;
 }
 
 .site-nav {
