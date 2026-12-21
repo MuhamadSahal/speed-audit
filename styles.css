@@ -74,6 +74,18 @@ svg, img, video {
   overflow-wrap: anywhere;
 }
 
+.sr-only:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 /* Skip link: hidden visually until keyboard focused */
 .skip-link {
   position: fixed;
@@ -394,19 +406,23 @@ svg, img, video {
 .wf-row {
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label meta"
+    "track track";
   align-items: center;
-  gap: 0.3rem 0.75rem;
+  gap: 0.25rem 0.75rem;
   font-size: var(--text-sm);
 }
 
 .wf-label {
+  grid-area: label;
   color: var(--ink-text);
   font-weight: 500;
 }
 
 .wf-track {
   position: relative;
-  grid-column: 1 / -1;
+  grid-area: track;
   block-size: 12px;
   background: rgba(244, 247, 251, 0.1);
   border-radius: 999px;
@@ -435,6 +451,7 @@ svg, img, video {
 .stage[data-mode="after"] #wf-row-render .wf-fill  { --wf-offset: 35.7%;  --wf-width: 3.5%; }
 
 .wf-meta {
+  grid-area: meta;
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -545,11 +562,8 @@ svg, img, video {
 
   .wf-row {
     grid-template-columns: 11.5rem minmax(0, 1fr) 7.5rem;
+    grid-template-areas: "label track meta";
     gap: 0.75rem;
-  }
-
-  .wf-track {
-    grid-column: auto;
   }
 
   .wf-bottom {
@@ -1050,5 +1064,73 @@ svg, img, video {
   :where(a, button, summary, [tabindex]):focus-visible {
     outline: 3px solid Highlight;
     outline-offset: 2px;
+  }
+}
+
+/* Clean ink-saving print / PDF layout */
+@media print {
+  .site-header,
+  .skip-link,
+  .segmented,
+  .copy-row {
+    display: none !important;
+  }
+
+  body,
+  .hero,
+  .section,
+  .section-alt,
+  .stage,
+  .price-panel,
+  .wf-code-box {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .section {
+    content-visibility: visible !important;
+    contain-intrinsic-block-size: auto !important;
+    padding-block: 1.5rem !important;
+    break-inside: avoid;
+  }
+
+  .stage,
+  .price-panel,
+  .finding,
+  .deliverable,
+  .step-item {
+    border: 1px solid #999999 !important;
+    break-inside: avoid;
+  }
+
+  .wf-val,
+  .wf-share,
+  .wf-label,
+  .wf-caption,
+  .wf-code-title,
+  .wf-code-box pre,
+  .wf-kpi-label,
+  .wf-metric-val,
+  .price-sub,
+  .price-anchor,
+  .wf-axis,
+  .wf-axis-good {
+    color: #000000 !important;
+  }
+
+  .wf-fill {
+    background: #444444 !important;
+  }
+
+  .faq-item::details-content {
+    block-size: auto !important;
+    content-visibility: visible !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #333333;
   }
 }

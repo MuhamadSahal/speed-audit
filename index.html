@@ -6,9 +6,10 @@
   <meta name="text-scale" content="scale">
   <title>SpeedFix Audit | 24-Hour Web Speed &amp; Accessibility Audit ($99)</title>
   <meta name="description" content="Fix slow mobile LCP, layout shifts, and WCAG 2.1 AA accessibility gaps in 24 hours. Flat $99 audit of up to 3 pages with copy-paste fixes or a GitHub Pull Request.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b1526">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
@@ -19,30 +20,71 @@
   <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
   <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
 
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="app.js?v=4" defer></script>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "SpeedFix 24-Hour Web Speed & Accessibility Audit",
-    "description": "Fixed-price technical audit of up to 3 web pages covering Core Web Vitals (LCP, CLS, INP) and WCAG 2.1 AA accessibility, delivered with copy-paste HTML/CSS/JS patches or a direct GitHub Pull Request within 24 hours.",
-    "url": "https://muhamadsahal.github.io/speed-audit/",
-    "provider": {
-      "@type": "Person",
-      "name": "Sahal",
-      "url": "https://github.com/MuhamadSahal",
-      "email": "mailto:sahalannabil2525@gmail.com"
-    },
-    "areaServed": "Worldwide",
-    "offers": {
-      "@type": "Offer",
-      "price": "99.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://www.paypal.me/sahal25/99USD"
-    }
+    "@graph": [
+      {
+        "@type": "Service",
+        "name": "SpeedFix 24-Hour Web Speed & Accessibility Audit",
+        "description": "Fixed-price technical audit of up to 3 web pages covering Core Web Vitals (LCP, CLS, INP) and WCAG 2.1 AA accessibility, delivered with copy-paste HTML/CSS/JS patches or a direct GitHub Pull Request within 24 hours.",
+        "url": "https://muhamadsahal.github.io/speed-audit/",
+        "provider": {
+          "@type": "Person",
+          "name": "Sahal",
+          "url": "https://github.com/MuhamadSahal",
+          "email": "mailto:sahalannabil2525@gmail.com"
+        },
+        "areaServed": "Worldwide",
+        "offers": {
+          "@type": "Offer",
+          "price": "99.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.paypal.me/sahal25/99USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which tech stacks do you support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any public website works, including Next.js, React, Astro, plain HTML/CSS, Tailwind, Webflow, Framer, Shopify, and WordPress. Copy-paste patches work everywhere; direct Pull Requests are included when your repository is on GitHub."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens right after I pay on PayPal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send your up to 3 page URLs in the PayPal note (or reply to sahalannabil2525@gmail.com). Your 24-hour clock begins when the URLs arrive, and you receive your completed Google Doc link by email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you need logins or production passwords?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Audits run entirely against your public live pages. If you want a Pull Request, you can optionally invite MuhamadSahal to a staging branch or repository, or simply apply the snippets yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 100% guarantee work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If we cannot find at least 3 concrete, high-impact improvements across speed and accessibility, reply to the delivery email and we refund your $99 PayPal payment in full."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -76,7 +118,7 @@
         </p>
         <div class="hero-actions">
           <a href="#book" class="btn-primary">Book your audit</a>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report <span class="sr-only">(opens in new tab)</span></a>
         </div>
 
         <div class="stage-wrap">
@@ -299,7 +341,7 @@
             <p class="price-anchor">Typical audits cost $500 to $2,000+</p>
             <p class="price-amount">$99 <span class="price-unit">flat</span></p>
             <p class="price-sub">Up to 3 pages delivered in 24 hours. Full 100% refund if we do not find at least 3 high-impact fixes.</p>
-            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal<span class="sr-only"> (opens in new tab)</span></a>
+            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal <span class="sr-only">(opens in new tab)</span></a>
             <div class="copy-row">
               <p class="copy-hint">Want a free 2-minute sanity check first?</p>
               <button id="copy-email-btn" type="button" class="btn-copy-link" data-email="sahalannabil2525@gmail.com">Copy email address</button>
@@ -318,7 +360,7 @@
           <p class="section-intro">
             Clear answers before you send a URL. Inspect a complete deliverable first to see the exact depth you receive.
           </p>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc<span class="sr-only"> (opens in new tab)</span></a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc <span class="sr-only">(opens in new tab)</span></a>
         </div>
         <div class="faq-list">
           <details class="faq-item" name="faq">
@@ -354,8 +396,8 @@
     <div class="container footer-inner">
       <p>SpeedFix Audit by Sahal. Zero external fonts, trackers, or third-party scripts.</p>
       <div class="footer-links">
-        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report<span class="sr-only"> (opens in new tab)</span></a>
-        <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report <span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in new tab)</span></a>
         <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>
       </div>
     </div>
