@@ -8,7 +8,7 @@
   <meta name="description" content="Fix slow mobile LCP, layout shifts, and WCAG 2.1 AA accessibility gaps in 24 hours. Flat $99 audit of up to 3 pages with copy-paste fixes or a GitHub Pull Request.">
   <meta name="theme-color" content="#0b1526">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
@@ -19,8 +19,8 @@
   <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
   <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
 
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
 
   <script type="application/ld+json">
   {
@@ -76,7 +76,7 @@
         </p>
         <div class="hero-actions">
           <a href="#book" class="btn-primary">Book your audit</a>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report</a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report<span class="sr-only"> (opens in new tab)</span></a>
         </div>
 
         <div class="stage-wrap">
@@ -93,12 +93,16 @@
             </div>
 
             <div id="wf-panel" role="tabpanel" aria-labelledby="tab-before">
+              <output id="wf-live" class="sr-only" aria-live="polite"></output>
               <p id="wf-caption" class="wf-caption">Illustrative unoptimized SaaS hero: lazy-loaded PNG, blocking scripts, missing dimensions.</p>
+              <noscript>
+                <p class="wf-noscript">JavaScript is disabled. After applying patches, target mobile LCP drops from 4.6 s (Poor) to 1.8 s (Good), CLS drops from 0.19 to 0.01, and WCAG 2.1 AA critical errors drop from 7 to 0.</p>
+              </noscript>
 
               <div class="wf-scale-wrap">
                 <div class="wf-axis" aria-hidden="true">
                   <span>0 s</span>
-                  <span class="wf-axis-good">2.5 s Google Good limit</span>
+                  <span class="wf-axis-good">2.5 s Good</span>
                   <span>4.6 s</span>
                 </div>
                 <div class="wf-bars">
@@ -295,11 +299,12 @@
             <p class="price-anchor">Typical audits cost $500 to $2,000+</p>
             <p class="price-amount">$99 <span class="price-unit">flat</span></p>
             <p class="price-sub">Up to 3 pages delivered in 24 hours. Full 100% refund if we do not find at least 3 high-impact fixes.</p>
-            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal</a>
+            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal<span class="sr-only"> (opens in new tab)</span></a>
             <div class="copy-row">
               <p class="copy-hint">Want a free 2-minute sanity check first?</p>
               <button id="copy-email-btn" type="button" class="btn-copy-link" data-email="sahalannabil2525@gmail.com">Copy email address</button>
               <output id="copy-email-status" class="copy-status" aria-live="polite"></output>
+              <noscript><p class="wf-noscript">Email: sahalannabil2525@gmail.com</p></noscript>
             </div>
           </aside>
         </div>
@@ -313,7 +318,7 @@
           <p class="section-intro">
             Clear answers before you send a URL. Inspect a complete deliverable first to see the exact depth you receive.
           </p>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc</a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link faq-sample-link" target="_blank" rel="noopener noreferrer">Open sample Google Doc<span class="sr-only"> (opens in new tab)</span></a>
         </div>
         <div class="faq-list">
           <details class="faq-item" name="faq">
@@ -349,8 +354,8 @@
     <div class="container footer-inner">
       <p>SpeedFix Audit by Sahal. Zero external fonts, trackers, or third-party scripts.</p>
       <div class="footer-links">
-        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report</a>
-        <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
         <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>
       </div>
     </div>

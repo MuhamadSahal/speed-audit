@@ -48,6 +48,7 @@
   const codeTitleEl = document.getElementById("wf-code-title");
   const codeEl = document.getElementById("wf-code");
   const panelEl = document.getElementById("wf-panel");
+  const liveEl = document.getElementById("wf-live");
 
   function setMode(mode) {
     const data = states[mode];
@@ -92,6 +93,9 @@
 
     if (codeTitleEl) codeTitleEl.textContent = data.codeTitle;
     if (codeEl) codeEl.textContent = data.code;
+    if (liveEl) {
+      liveEl.textContent = "Showing " + (mode === "after" ? "after fixes" : "before fixes") + ": " + data.total + ", " + data.verdict + ".";
+    }
   }
 
   tabs.forEach((tab, index) => {

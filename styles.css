@@ -108,13 +108,12 @@ svg, img, video {
   margin-inline: auto;
 }
 
-/* Sticky single-line header */
+/* Sticky opaque header (prevents dark cards smudging behind nav links) */
 .site-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 50;
-  background: rgba(246, 248, 251, 0.94);
-  backdrop-filter: blur(10px);
+  background: #ffffff;
   border-block-end: 1px solid var(--border);
 }
 
@@ -347,21 +346,33 @@ svg, img, video {
   color: var(--ink-muted);
 }
 
-/* Pure CSS state-driven waterfall bars + 2.5 s CWV threshold marker */
+/* Pure CSS state-driven waterfall bars + 2.5 s CWV threshold marker on ALL viewports */
+.wf-noscript {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ok-ink);
+}
+
 .wf-scale-wrap {
   margin-block-start: 0.6rem;
 }
 
 .wf-axis {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
   font-size: var(--text-sm);
   color: var(--ink-muted);
-  margin-block-end: 0.25rem;
+  margin-block-end: 0.3rem;
 }
 
 .wf-axis-good {
-  display: none;
+  position: absolute;
+  inset-inline-start: 54.3%;
+  transform: translateX(-50%);
+  color: var(--ok-ink);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .wf-bars {
@@ -371,7 +382,13 @@ svg, img, video {
 }
 
 .wf-threshold-line {
-  display: none;
+  display: block;
+  position: absolute;
+  inset-block: -0.15rem;
+  inset-inline-start: 54.3%;
+  border-inline-start: 1.5px dashed rgba(94, 234, 212, 0.65);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .wf-row {
@@ -599,11 +616,21 @@ svg, img, video {
 }
 
 .deliverable {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-block-start: 3px solid var(--accent);
   border-radius: var(--radius-md);
-  padding: 1.5rem;
+  padding: 1.65rem 1.5rem 1.5rem;
+}
+
+.deliverable::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--accent);
 }
 
 .deliverable h3,
@@ -964,5 +991,64 @@ svg, img, video {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Enhanced contrast preference */
+@media (prefers-contrast: more) {
+  :root {
+    --border: #475569;
+    --ink-border: rgba(244, 247, 251, 0.55);
+    --text: #000000;
+    --muted: #1e293b;
+  }
+
+  a {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Windows High Contrast / Forced Colors Mode resilience */
+@media (forced-colors: active) {
+  .stage,
+  .price-panel,
+  .finding,
+  .deliverable,
+  .step-item,
+  .segmented,
+  .wf-code-box {
+    border: 1px solid CanvasText;
+  }
+
+  .deliverable::before {
+    background: Highlight;
+  }
+
+  .wf-track {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .wf-fill {
+    forced-color-adjust: none;
+    background: Highlight;
+    border: 1px solid CanvasText;
+  }
+
+  .wf-threshold-line {
+    border-inline-start-color: CanvasText;
+  }
+
+  .btn-primary,
+  .segmented button[aria-selected="true"] {
+    border: 2px solid ButtonText;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
   }
 }
