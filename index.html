@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
   <title>SpeedFix Audit | 24-Hour Web Speed &amp; Accessibility Audit ($99)</title>
   <meta name="description" content="Fix slow mobile LCP, layout shifts, and WCAG 2.1 AA accessibility gaps in 24 hours. Flat $99 audit of up to 3 pages with copy-paste fixes or a GitHub Pull Request.">
   <meta name="theme-color" content="#0b1526">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://muhamadsahal.github.io/speed-audit/">
@@ -18,8 +19,8 @@
   <meta name="twitter:title" content="24-Hour Web Speed &amp; Accessibility Audit ($99 Flat)">
   <meta name="twitter:description" content="Fix slow mobile LCP, CLS, and WCAG 2.1 AA blockers in 24 hours. Copy-paste patches or direct GitHub PR. 100% guarantee.">
 
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="app.js?v=1" defer></script>
 
   <script type="application/ld+json">
   {
@@ -46,7 +47,7 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#hero-heading" class="skip-link">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -57,7 +58,7 @@
         </svg>
         <span>SpeedFix Audit</span>
       </a>
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" aria-label="Primary">
         <a href="#findings" class="nav-hide-sm">What we catch</a>
         <a href="#deliverables" class="nav-hide-sm">What you get</a>
         <a href="#faq">FAQ</a>
@@ -69,7 +70,7 @@
   <main id="main-content">
     <section id="top" class="hero">
       <div class="container">
-        <h1 class="hero-title">Faster mobile load. Zero accessibility blockers.</h1>
+        <h1 id="hero-heading" class="hero-title" tabindex="-1">Faster mobile load. Zero accessibility blockers.</h1>
         <p class="hero-copy">
           24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages, delivered with code fixes or a GitHub PR for $99 flat.
         </p>
@@ -78,67 +79,69 @@
           <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="text-link" target="_blank" rel="noopener noreferrer">View sample report</a>
         </div>
 
-        <section class="stage" aria-label="Interactive LCP waterfall comparison">
-          <div class="stage-top">
-            <div class="wf-summary">
-              <strong id="wf-total" class="wf-total">4.6 s</strong>
-              <span id="wf-verdict" class="wf-verdict is-warn">Poor mobile LCP</span>
-            </div>
-            <div class="segmented" role="tablist" aria-label="Compare before and after fixes">
-              <button id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="wf-panel" data-mode="before">Before fixes</button>
-              <button id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="wf-panel" tabindex="-1" data-mode="after">After fixes</button>
-            </div>
-          </div>
-
-          <div id="wf-panel" role="tabpanel" aria-labelledby="tab-before">
-            <p id="wf-caption" class="wf-caption">Illustrative unoptimized SaaS hero: lazy-loaded PNG, blocking scripts, missing dimensions.</p>
-
-            <div class="wf-bars">
-              <div id="wf-row-ttfb" class="wf-row">
-                <span class="wf-label">TTFB</span>
-                <span class="wf-track" aria-hidden="true"><span class="wf-fill is-warn" style="margin-left: 0%; width: 13.5%;"></span></span>
-                <span class="wf-meta"><span class="wf-val">620 ms</span><span class="wf-share">13%</span></span>
+        <div class="stage-wrap">
+          <div id="wf-stage" class="stage" data-mode="before">
+            <div class="stage-top">
+              <div class="wf-summary">
+                <strong id="wf-total" class="wf-total">4.6 s</strong>
+                <span id="wf-verdict" class="wf-verdict is-warn">Poor mobile LCP</span>
               </div>
-              <div id="wf-row-delay" class="wf-row">
-                <span class="wf-label">Resource load delay</span>
-                <span class="wf-track" aria-hidden="true"><span class="wf-fill is-warn" style="margin-left: 13.5%; width: 30.9%;"></span></span>
-                <span class="wf-meta"><span class="wf-val">1,420 ms</span><span class="wf-share">31%</span></span>
-              </div>
-              <div id="wf-row-load" class="wf-row">
-                <span class="wf-label">Download duration</span>
-                <span class="wf-track" aria-hidden="true"><span class="wf-fill is-warn" style="margin-left: 44.4%; width: 36.5%;"></span></span>
-                <span class="wf-meta"><span class="wf-val">1,680 ms</span><span class="wf-share">37%</span></span>
-              </div>
-              <div id="wf-row-render" class="wf-row">
-                <span class="wf-label">Element render delay</span>
-                <span class="wf-track" aria-hidden="true"><span class="wf-fill is-warn" style="margin-left: 80.9%; width: 19.1%;"></span></span>
-                <span class="wf-meta"><span class="wf-val">880 ms</span><span class="wf-share">19%</span></span>
+              <div class="segmented" role="tablist" aria-label="Compare before and after fixes">
+                <button id="tab-before" type="button" role="tab" aria-selected="true" aria-controls="wf-panel" data-mode="before">Before fixes</button>
+                <button id="tab-after" type="button" role="tab" aria-selected="false" aria-controls="wf-panel" tabindex="-1" data-mode="after">After fixes</button>
               </div>
             </div>
 
-            <div class="wf-bottom">
-              <div class="wf-kpis">
-                <div>
-                  <span class="wf-kpi-label">CLS</span>
-                  <span class="wf-metric-val is-warn" data-metric="cls">0.19</span>
+            <div id="wf-panel" role="tabpanel" aria-labelledby="tab-before">
+              <p id="wf-caption" class="wf-caption">Illustrative unoptimized SaaS hero: lazy-loaded PNG, blocking scripts, missing dimensions.</p>
+
+              <div class="wf-bars">
+                <div id="wf-row-ttfb" class="wf-row">
+                  <span class="wf-label">TTFB</span>
+                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                  <span class="wf-meta"><span class="wf-val">620 ms</span><span class="wf-share">13%</span></span>
                 </div>
-                <div>
-                  <span class="wf-kpi-label">INP</span>
-                  <span class="wf-metric-val is-warn" data-metric="inp">260 ms</span>
+                <div id="wf-row-delay" class="wf-row">
+                  <span class="wf-label">Resource load delay</span>
+                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                  <span class="wf-meta"><span class="wf-val">1,420 ms</span><span class="wf-share">31%</span></span>
                 </div>
-                <div>
-                  <span class="wf-kpi-label">WCAG AA</span>
-                  <span class="wf-metric-val is-warn" data-metric="wcag">7 critical</span>
+                <div id="wf-row-load" class="wf-row">
+                  <span class="wf-label">Download duration</span>
+                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                  <span class="wf-meta"><span class="wf-val">1,680 ms</span><span class="wf-share">37%</span></span>
+                </div>
+                <div id="wf-row-render" class="wf-row">
+                  <span class="wf-label">Element render delay</span>
+                  <span class="wf-track" aria-hidden="true"><span class="wf-fill"></span></span>
+                  <span class="wf-meta"><span class="wf-val">880 ms</span><span class="wf-share">19%</span></span>
                 </div>
               </div>
-              <div class="wf-code-box">
-                <p id="wf-code-title" class="wf-code-title">Before: delays hero discovery and blocks first paint</p>
-                <pre><code id="wf-code">&lt;script src="/assets/ui-bundle.js"&gt;&lt;/script&gt;
+
+              <div class="wf-bottom">
+                <div class="wf-kpis">
+                  <div>
+                    <span class="wf-kpi-label">CLS</span>
+                    <span class="wf-metric-val is-warn" data-metric="cls">0.19</span>
+                  </div>
+                  <div>
+                    <span class="wf-kpi-label">INP</span>
+                    <span class="wf-metric-val is-warn" data-metric="inp">260 ms</span>
+                  </div>
+                  <div>
+                    <span class="wf-kpi-label">WCAG AA</span>
+                    <span class="wf-metric-val is-warn" data-metric="wcag">7 critical</span>
+                  </div>
+                </div>
+                <div class="wf-code-box">
+                  <p id="wf-code-title" class="wf-code-title">Before: delays hero discovery and blocks first paint</p>
+                  <pre><code id="wf-code">&lt;script src="/assets/ui-bundle.js"&gt;&lt;/script&gt;
 &lt;img src="/hero.png" loading="lazy"&gt;</code></pre>
+                </div>
               </div>
             </div>
           </div>
-        </section>
+        </div>
       </div>
     </section>
 
@@ -243,59 +246,61 @@
     </section>
 
     <section id="book" class="section">
-      <div class="container book-grid">
-        <div>
-          <h2 class="section-heading">One flat fee. Built for founders and small teams.</h2>
-          <p class="section-intro">
-            Get senior-level speed and accessibility diagnostics without a multi-week agency retainer or endless discovery calls.
-          </p>
-          <ul class="checklist">
-            <li>Up to 3 pages audited (desktop 1280x800 and mobile 390x844)</li>
-            <li>Prioritized Google Doc report with severity and effort estimates</li>
-            <li>Exact HTML, CSS, and JavaScript patches ready to copy-paste</li>
-            <li>Optional GitHub Pull Request for static, React, Next.js, or Astro sites</li>
-            <li>One complimentary re-verification pass after your fixes deploy</li>
-          </ul>
-        </div>
-
-        <aside class="price-panel" aria-label="Audit pricing and checkout">
-          <p class="price-amount">$99</p>
-          <p class="price-sub">One-time flat fee via PayPal. Delivered within 24 hours.</p>
-          <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal</a>
-          <div class="copy-row">
-            <button id="copy-email-btn" type="button" class="btn-copy" data-email="sahalannabil2525@gmail.com">Copy email address</button>
-            <p id="copy-email-status" class="copy-status" role="status" aria-live="polite"></p>
+      <div class="container book-wrap">
+        <div class="book-grid">
+          <div>
+            <h2 class="section-heading">One flat fee. Built for founders and small teams.</h2>
+            <p class="section-intro">
+              Get senior-level speed and accessibility diagnostics without a multi-week agency retainer or endless discovery calls.
+            </p>
+            <ul class="checklist">
+              <li>Up to 3 pages audited (desktop 1280x800 and mobile 390x844)</li>
+              <li>Prioritized Google Doc report with severity and effort estimates</li>
+              <li>Exact HTML, CSS, and JavaScript patches ready to copy-paste</li>
+              <li>Optional GitHub Pull Request for static, React, Next.js, or Astro sites</li>
+              <li>One complimentary re-verification pass after your fixes deploy</li>
+            </ul>
           </div>
-          <p class="guarantee-line">
-            Add your URL in the PayPal note or email <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>. Want a quick sanity check before paying? Send your link first. Full 100% refund if fewer than 3 high-impact fixes are found.
-          </p>
-        </aside>
+
+          <aside class="price-panel" aria-label="Audit pricing and checkout">
+            <p class="price-amount">$99</p>
+            <p class="price-sub">One-time flat fee via PayPal. Delivered within 24 hours.</p>
+            <a href="https://www.paypal.me/sahal25/99USD" class="btn-primary" target="_blank" rel="noopener noreferrer">Pay $99 via PayPal</a>
+            <div class="copy-row">
+              <button id="copy-email-btn" type="button" class="btn-copy" data-email="sahalannabil2525@gmail.com">Copy email address</button>
+              <output id="copy-email-status" class="copy-status" aria-live="polite"></output>
+            </div>
+            <p class="guarantee-line">
+              Add your URL in the PayPal note or email <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>. Want a quick sanity check before paying? Send your link first. Full 100% refund if fewer than 3 high-impact fixes are found.
+            </p>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section id="faq" class="section section-alt">
+    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
       <div class="container">
-        <h2 class="section-heading">Common questions</h2>
+        <h2 id="faq-heading" class="section-heading">Common questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary>Which tech stacks do you support?</summary>
             <p>
               Any public website works, including Next.js, React, Astro, plain HTML/CSS, Tailwind, Webflow, Framer, Shopify, and WordPress. Copy-paste patches work everywhere; direct Pull Requests are included when your repository is on GitHub.
             </p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary>What happens right after I pay on PayPal?</summary>
             <p>
               Send your up to 3 page URLs in the PayPal note (or reply to sahalannabil2525@gmail.com). Your 24-hour clock begins when the URLs arrive, and you receive your completed Google Doc link by email.
             </p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary>Do you need logins or production passwords?</summary>
             <p>
               No. Audits run entirely against your public live pages. If you want a Pull Request, you can optionally invite MuhamadSahal to a staging branch or repository, or simply apply the snippets yourself.
             </p>
           </details>
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary>How does the 100% guarantee work?</summary>
             <p>
               If we cannot find at least 3 concrete, high-impact improvements across speed and accessibility, reply to the delivery email and we refund your $99 PayPal payment in full.
