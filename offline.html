@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>OFFLINE DIAGNOSTIC · SPEEDFIX // LAB</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#090A0D">
@@ -23,8 +25,10 @@
       --mint: #00e599;
       --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --scrollbar-thumb: #ffb020;
+      --scrollbar-track: #101217;
       scrollbar-width: thin;
-      scrollbar-color: #ffb020 #101217;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
     *, *::before, *::after {
@@ -121,7 +125,12 @@
       border-radius: 50%;
       background: currentColor;
       box-shadow: 0 0 10px currentColor;
-      animation: pulse-led 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .led {
+        animation: pulse-led 1.4s ease-in-out infinite;
+      }
     }
 
     main {
@@ -168,7 +177,6 @@
       image-rendering: crisp-edges;
       transform-origin: center bottom;
       filter: drop-shadow(0 0 1px rgba(243, 241, 236, 0.5)) drop-shadow(0 3px 0 rgba(0, 0, 0, 0.4));
-      animation: breathe 5s ease-in-out infinite;
     }
 
     .sleep-z {
@@ -176,16 +184,28 @@
       inset-block-start: -4px;
       inset-inline-end: -8px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--obs-muted);
-      animation: float-z 2.4s ease-in-out infinite;
     }
 
     .sleep-z.z2 {
       inset-inline-end: -18px;
-      font-size: 10px;
-      animation-delay: 1.1s;
+      font-size: 0.6875rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sleep-canvas {
+        animation: breathe 5s ease-in-out infinite;
+      }
+
+      .sleep-z {
+        animation: float-z 2.4s ease-in-out infinite;
+      }
+
+      .sleep-z.z2 {
+        animation-delay: 1.1s;
+      }
     }
 
     @keyframes breathe {
@@ -208,12 +228,20 @@
 
     .radar-sweep {
       transform-origin: 90px 90px;
-      animation: sweep 3.2s linear infinite;
     }
 
     .radar-ring {
       transform-origin: 90px 90px;
-      animation: ping 2.4s ease-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .radar-sweep {
+        animation: sweep 3.2s linear infinite;
+      }
+
+      .radar-ring {
+        animation: ping 2.4s ease-out infinite;
+      }
     }
 
     .content-pane {
@@ -312,7 +340,12 @@
       display: none;
       inline-size: 16px;
       block-size: 16px;
-      animation: sweep 0.7s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .spin-ring {
+        animation: sweep 0.7s linear infinite;
+      }
     }
 
     .is-checking .spin-ring {
@@ -360,9 +393,18 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .radar-sweep, .radar-ring, .led, .spin-ring, .sleep-canvas, .sleep-z {
-        animation: none;
+    @media (prefers-contrast: more) {
+      :root {
+        --obs-line: #5b6275;
+        --obs-muted: #d4d9e4;
+        --scrollbar-thumb: #ffffff;
+        --scrollbar-track: #000000;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .panel, .cached-card, .btn-signal, .btn-ghost, .net-badge {
+        border: 1px solid CanvasText;
       }
     }
   </style>
@@ -441,7 +483,7 @@
 
   <footer>
     <div class="container">
-      SPEEDFIX // LAB · Local offline fallback served by sw.js (speedfix-wild7).
+      SPEEDFIX // LAB · Local offline fallback served by sw.js (speedfix-wild8).
     </div>
   </footer>
 

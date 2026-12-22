@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>404 ROUTE NOT FOUND · SPEEDFIX // LAB</title>
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#090A0D">
@@ -23,8 +25,10 @@
       --red: #ff4d5a;
       --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --scrollbar-thumb: #ff4d00;
+      --scrollbar-track: #101217;
       scrollbar-width: thin;
-      scrollbar-color: #ff4d00 #101217;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     }
 
     *, *::before, *::after {
@@ -36,18 +40,24 @@
       color: #090a0d;
     }
 
-    ::-webkit-scrollbar {
-      width: 10px;
-      height: 10px;
-    }
+    @supports not (scrollbar-color: auto) {
+      :root {
+        scrollbar-width: auto;
+      }
 
-    ::-webkit-scrollbar-track {
-      background: var(--obs-1);
-    }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
 
-    ::-webkit-scrollbar-thumb {
-      background: var(--orange);
-      border: 2px solid var(--obs-1);
+      ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border: 2px solid var(--scrollbar-track);
+      }
     }
 
     body {
@@ -139,7 +149,12 @@
       border-radius: 50%;
       background: var(--red);
       box-shadow: 0 0 10px rgba(255, 77, 90, 0.85);
-      animation: blink 1.3s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .led {
+        animation: blink 1.3s ease-in-out infinite;
+      }
     }
 
     main {
@@ -248,7 +263,7 @@
       border: 2px solid #090a0d;
       box-shadow: 2px 2px 0 var(--orange);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 0.6875rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -261,13 +276,22 @@
 
     .flatline-trace {
       stroke-dasharray: 620;
-      stroke-dashoffset: 620;
-      animation: trace 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      stroke-dashoffset: 0;
     }
 
     .blip-dot {
-      animation: pulse-blip 2.6s ease-in-out infinite;
       transform-origin: 240px 44px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .flatline-trace {
+        stroke-dashoffset: 620;
+        animation: trace 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      .blip-dot {
+        animation: pulse-blip 2.6s ease-in-out infinite;
+      }
     }
 
     .diag-box {
@@ -383,10 +407,18 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .led, .flatline-trace, .blip-dot {
-        animation: none;
-        stroke-dashoffset: 0;
+    @media (prefers-contrast: more) {
+      :root {
+        --obs-line: #5b6275;
+        --obs-muted: #d4d9e4;
+        --scrollbar-thumb: #ffffff;
+        --scrollbar-track: #000000;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .panel, .diag-box, .btn-signal, .btn-ghost, .status-pill {
+        border: 1px solid CanvasText;
       }
     }
   </style>

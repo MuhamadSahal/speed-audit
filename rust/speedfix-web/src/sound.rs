@@ -27,7 +27,6 @@ const MUSIC_BPM: f64 = 104.0;
 const STEP_SEC: f64 = 60.0 / MUSIC_BPM / 2.0;
 
 const C4: f64 = 261.63;
-const D4: f64 = 293.66;
 const E4: f64 = 329.63;
 const G4: f64 = 392.00;
 const A4: f64 = 440.00;
@@ -110,6 +109,11 @@ fn write_ls(win: &Window, key: &str, val: &str) {
     if let Ok(Some(ls)) = win.local_storage() {
         let _ = ls.set_item(key, val);
     }
+}
+
+fn stop_buf(src: &web_sys::AudioBufferSourceNode, when: f64) {
+    #[allow(deprecated)]
+    let _ = src.stop_with_when(when);
 }
 
 fn osc_type_from_str(kind: &str) -> OscillatorType {
@@ -197,7 +201,7 @@ impl SoundEngine {
             let _ = btn.set_attribute("aria-pressed", if st.enabled { "true" } else { "false" });
         }
         if let Some(lbl) = st.doc.get_element_by_id("sfx-label") {
-            lbl.set_text_content(Some(if st.enabled { "SFX: ON" } else { "SFX: OFF" }));
+            lbl.set_text_content(Some("SFX"));
         }
     }
 
@@ -668,7 +672,7 @@ impl SoundEngine {
             let _ = env.connect_with_audio_node(bus);
             let _ = src
                 .start_with_when_and_grain_offset_and_grain_duration(t, Math::random() * 0.5, 0.03);
-            let _ = src.stop_with_when(t + 0.04);
+            stop_buf(&src, t + 0.04);
         }
     }
 
@@ -806,7 +810,7 @@ impl SoundEngine {
             let _ = bp.connect_with_audio_node(&g);
             self.route_out(&g, 0.2);
             let _ = src.start_with_when(t);
-            let _ = src.stop_with_when(t + 0.32);
+            stop_buf(&src, t + 0.32);
         }
     }
 
@@ -885,7 +889,7 @@ impl SoundEngine {
                     Math::random() * 0.5,
                     0.09,
                 );
-                let _ = src.stop_with_when(t + 0.1);
+                stop_buf(&src, t + 0.1);
             }
         }
     }
@@ -942,7 +946,7 @@ impl SoundEngine {
             let _ = bp.connect_with_audio_node(&env);
             self.route_out(&env, 0.12);
             let _ = src.start_with_when_and_grain_offset_and_grain_duration(t, 0.0, 0.08);
-            let _ = src.stop_with_when(t + 0.1);
+            stop_buf(&src, t + 0.1);
         }
     }
 
@@ -1021,7 +1025,7 @@ impl SoundEngine {
             let _ = lfo.start_with_when(t);
             let _ = src.start_with_when(t);
             let _ = lfo.stop_with_when(t + dur + 0.05);
-            let _ = src.stop_with_when(t + dur + 0.05);
+            stop_buf(&src, t + dur + 0.05);
         }
     }
 
@@ -1051,7 +1055,7 @@ impl SoundEngine {
             let _ = lp.connect_with_audio_node(&env);
             self.route_out(&env, 0.15);
             let _ = src.start_with_when(t);
-            let _ = src.stop_with_when(t + 1.25);
+            stop_buf(&src, t + 1.25);
         }
         if let (Ok(osc), Ok(wg)) = (ctx.create_oscillator(), ctx.create_gain()) {
             osc.set_type(OscillatorType::Sine);
@@ -1238,7 +1242,7 @@ impl SoundEngine {
             let _ = lp.connect_with_audio_node(&env);
             self.route_out(&env, 0.1);
             let _ = src.start_with_when_and_grain_offset_and_grain_duration(t, 0.0, 0.09);
-            let _ = src.stop_with_when(t + 0.11);
+            stop_buf(&src, t + 0.11);
         }
         if let (Ok(pop), Ok(pe)) = (ctx.create_oscillator(), ctx.create_gain()) {
             pop.set_type(OscillatorType::Sine);

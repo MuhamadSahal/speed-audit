@@ -7,9 +7,11 @@
   <title>SPEEDFIX // LAB | Sub-Second Web Speed &amp; Accessibility Audit ($99)</title>
   <meta name="description" content="Precision 24-hour Core Web Vitals and WCAG 2.1 AA audit of up to 3 pages. Interactive LCP telemetry console, exact code patches, or direct GitHub PR for $99 flat.">
   <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#090A0D">
   <link rel="canonical" href="https://muhamadsahal.github.io/speed-audit/">
-  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild7">
+  <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="favicon.svg?v=wild8">
   <link rel="manifest" href="manifest.webmanifest">
 
   <meta property="og:type" content="website">
@@ -23,10 +25,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="styles.css?v=wild7">
-  <script type="module" src="boot.js?v=wild7"></script>
+  <link rel="stylesheet" href="styles.css?v=wild8">
+  <link rel="modulepreload" href="wasm/speedfix_web.js?v=wild8">
+  <link rel="preload" href="wasm/speedfix_web_bg.wasm?v=wild8" as="fetch" type="application/wasm" crossorigin>
+  <script type="module" src="boot.js?v=wild8"></script>
 
   <script type="application/ld+json">
   {
@@ -113,7 +117,7 @@
         <a href="#process" class="nav-hide-sm">Process</a>
         <a href="#book" class="nav-hide-sm">Ticket</a>
         <a href="#faq">FAQ</a>
-        <button id="cmd-open" type="button" class="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog">⌘K</button>
+        <button id="cmd-open" type="button" class="cmd-trigger" commandfor="cmd-dialog" command="show-modal">⌘K</button>
       </nav>
     </div>
   </header>
@@ -143,8 +147,9 @@
               <div class="rack-header">
                 <span>BREAKERS // 4 MODULES</span>
                 <div class="rack-controls">
-                  <button id="btn-sound" type="button" class="hw-mini-btn" aria-pressed="false"><span id="sfx-eq" class="sfx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sfx-label">SFX: OFF</span></button>
-                  <button id="btn-master" type="button" class="hw-mini-btn is-master" aria-pressed="false">Fix all</button>
+                  <button id="btn-sound" type="button" class="hw-mini-btn" aria-pressed="false"><span id="sfx-eq" class="sfx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sfx-label">SFX</span></button>
+                  <button id="btn-motion" type="button" class="hw-mini-btn">Pause motion</button>
+                  <button id="btn-master" type="button" class="hw-mini-btn is-master">Fix all</button>
                 </div>
               </div>
 
@@ -280,7 +285,7 @@
                 </div>
                 <div class="patch-box">
                   <div id="patch-title" class="patch-title">LIVE PATCH DIFF // FLIP SWITCHES TO APPLY</div>
-                  <pre><code id="patch-code">- &lt;img src="/hero.png" loading="lazy"&gt;
+                  <pre tabindex="0" role="region" aria-labelledby="patch-title"><code id="patch-code">- &lt;img src="/hero.png" loading="lazy"&gt;
 - &lt;script src="/ui.js"&gt;&lt;/script&gt;
 - /* no intrinsic width/height -&gt; CLS 0.19 */
 - .muted { color: #9ca3af; } /* 2.54:1 FAIL */</code></pre>
@@ -474,23 +479,23 @@
           <p class="section-sub faq-sub">
             Want to see the exact output before booking? Open the real formatted deliverable in Google Docs.
           </p>
-          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="btn-ghost faq-btn" target="_blank" rel="noopener noreferrer">Inspect Sample Doc <span class="sr-only">(opens in new tab)</span></a>
+          <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" class="btn-ghost faq-btn" target="_blank" rel="noopener noreferrer">Sample Report <span class="sr-only">(opens in new tab)</span></a>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" name="faq">
+          <details class="faq-item">
             <summary>Which tech stacks do you support?</summary>
             <p>Any public website works, including Next.js, React, Astro, plain HTML/CSS, Tailwind, Webflow, Framer, Shopify, and WordPress. Copy-paste patches work everywhere; direct Pull Requests are included when your repository is on GitHub.</p>
           </details>
-          <details class="faq-item" name="faq">
+          <details class="faq-item">
             <summary>What happens right after I pay on PayPal?</summary>
             <p>Send up to 3 page URLs in the PayPal note or email sahalannabil2525@gmail.com. Your 24-hour clock starts when the URLs arrive, and your completed Google Doc report arrives by email.</p>
           </details>
-          <details class="faq-item" name="faq">
+          <details class="faq-item">
             <summary>Do you need logins or production passwords?</summary>
             <p>No. Audits run entirely against your public live pages. If you want a Pull Request, you can optionally invite MuhamadSahal to a staging branch or repository, or simply apply the snippets yourself.</p>
           </details>
-          <details class="faq-item" name="faq">
+          <details class="faq-item">
             <summary>How does the 100% guarantee work?</summary>
             <p>If we do not uncover at least 3 high-impact fixes (a measurable LCP, CLS, or INP bottleneck, broken network request, or WCAG 2.1 A/AA blocker), reply to the delivery email for a full $99 PayPal refund.</p>
           </details>
@@ -503,7 +508,7 @@
     <div class="container footer-inner">
       <p>SPEEDFIX // LAB by Sahal · 100% Rust/WASM · Press ⌘K to self-audit this page. Tap BYTE to say hi.</p>
       <div class="footer-links">
-        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample report <span class="sr-only">(opens in new tab)</span></a>
+        <a href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">Sample Report <span class="sr-only">(opens in new tab)</span></a>
         <a href="https://github.com/MuhamadSahal" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only">(opens in new tab)</span></a>
         <a href="mailto:sahalannabil2525@gmail.com">sahalannabil2525@gmail.com</a>
       </div>
@@ -511,24 +516,26 @@
   </footer>
 
   <!-- BYTE: interactive 16x16 pixel speed pup -->
-  <div id="pet" class="pet" data-state="hidden" data-visible="false">
-    <div id="pet-bubble" class="pet-bubble" aria-hidden="true"></div>
-    <button id="pet-btn" type="button" class="pet-btn" aria-label="BYTE, the pixel speed pup. Tap to pet, or hold and drag to pick up.">
-      <canvas id="pet-canvas" class="pet-canvas" width="16" height="16"></canvas>
-    </button>
-    <span class="pet-shadow" aria-hidden="true"></span>
-  </div>
-  <button id="pet-ball" type="button" class="pet-ball" aria-label="Throw the ball for BYTE" hidden></button>
-  <div id="pet-fx" class="pet-fx" aria-hidden="true"></div>
+  <aside class="pet-stage" aria-label="BYTE interactive mascot">
+    <div id="pet" class="pet" data-state="hidden" data-visible="false">
+      <div id="pet-bubble" class="pet-bubble" aria-hidden="true"></div>
+      <button id="pet-btn" type="button" class="pet-btn" aria-label="BYTE, the pixel speed pup. Tap to pet, or hold and drag to pick up.">
+        <canvas id="pet-canvas" class="pet-canvas" width="16" height="16"></canvas>
+      </button>
+      <span class="pet-shadow" aria-hidden="true"></span>
+    </div>
+    <button id="pet-ball" type="button" class="pet-ball" aria-label="Throw the ball for BYTE" hidden></button>
+    <div id="pet-fx" class="pet-fx" aria-hidden="true"></div>
+  </aside>
 
   <!-- Native Command Palette (<dialog>) -->
-  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-label="Command Console">
+  <dialog id="cmd-dialog" class="cmd-dialog" closedby="any" aria-labelledby="cmd-title">
     <div class="cmd-head">
-      <span>COMMAND CONSOLE // SPEEDFIX</span>
-      <button id="cmd-close" type="button" class="cmd-close">ESC</button>
+      <h1 id="cmd-title" class="cmd-title">COMMAND CONSOLE // SPEEDFIX</h1>
+      <button id="cmd-close" type="button" class="cmd-close" commandfor="cmd-dialog" command="close">Close</button>
     </div>
     <div class="cmd-actions">
-      <button id="cmd-self-audit" type="button" class="cmd-item">
+      <button id="cmd-self-audit" type="button" class="cmd-item" autofocus>
         <span class="cmd-item-label">
           <svg class="cmd-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="9" stroke="#252935" stroke-width="2.5"/>
@@ -543,7 +550,7 @@
         <span>CONSOLE</span>
       </button>
       <a class="cmd-item" href="https://docs.google.com/document/d/12Twh5HmNUYN2zCKFsJrTqgC4dJD1kfxmarJ0aSmRobM/edit" target="_blank" rel="noopener noreferrer">
-        <span>&gt; Open Sample Google Doc Report</span>
+        <span>&gt; Sample Report <span class="sr-only">(opens in new tab)</span></span>
         <span>DOC</span>
       </a>
       <a class="cmd-item" href="#book">
@@ -566,6 +573,10 @@
         <span>&gt; Toggle breathing ambient pad</span>
         <span>AUDIO</span>
       </button>
+      <button id="cmd-motion" type="button" class="cmd-item">
+        <span>&gt; Pause / resume decorative motion</span>
+        <span>A11Y</span>
+      </button>
       <button id="cmd-pet" type="button" class="cmd-item">
         <span>&gt; Wake / hide BYTE the pixel pup</span>
         <span>PET</span>
@@ -575,7 +586,7 @@
         <span>PET</span>
       </button>
     </div>
-    <pre id="self-audit-out" class="self-audit-out" hidden></pre>
+    <pre id="self-audit-out" class="self-audit-out" role="status" tabindex="0" hidden><code id="self-audit-code"></code></pre>
   </dialog>
 </body>
 </html>

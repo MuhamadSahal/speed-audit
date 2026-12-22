@@ -1501,6 +1501,34 @@ impl BytePet {
         cb.forget();
     }
 
+    pub fn set_motion_paused(&self, paused: bool) {
+        let mut st = self.inner.borrow_mut();
+        st.reduce_motion = paused;
+        if paused {
+            st.move_running = false;
+            st.hop_gen = st.hop_gen.wrapping_add(1);
+            st.fall_gen = st.fall_gen.wrapping_add(1);
+            if let Some(mut fs) = st.fall_sound.take() {
+                fs.stop();
+            }
+            let _ = st.pet_btn.style().set_property("--hop", "0px");
+            let _ = st.pet_btn.style().set_property("--dangle", "0deg");
+            let _ = st.pet_el.style().set_property("--lift", "0px");
+            let _ = st.pet_el.set_attribute("data-lift", "0");
+            if let Some(id) = st.wag_timer.take() {
+                st.window.clear_timeout_with_handle(id);
+            }
+            if let Some(id) = st.sleep_fx_timer.take() {
+                st.window.clear_timeout_with_handle(id);
+            }
+            st.fx_el.set_text_content(Some(""));
+            if st.state == "run" || st.state == "fall" {
+                st.state = "idle";
+                let _ = st.pet_el.set_attribute("data-state", "idle");
+            }
+        }
+    }
+
     pub fn toggle(&self) {
         let is_hidden = self.inner.borrow().state == "hidden";
         if is_hidden {

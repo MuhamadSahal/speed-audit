@@ -38,7 +38,7 @@ struct AppState {
     odometer_gen: u32,
     was_all_on: bool,
     reduce_motion: bool,
-    fine_pointer: bool,
+    motion_paused: bool,
 }
 
 fn now_perf(win: &Window) -> f64 {
@@ -178,7 +178,7 @@ fn update_ui(app: &Rc<RefCell<AppState>>, announce: bool) {
 
         if let Some(mb) = st.doc.get_element_by_id("btn-master") {
             mb.set_text_content(Some(if all_on { "Reset" } else { "Fix all" }));
-            let _ = mb.set_attribute("aria-pressed", if all_on { "true" } else { "false" });
+            toggle_class(&mb, "is-reset", all_on);
         }
 
         if let Some(lcp_el) = st.doc.get_element_by_id("lcp-readout") {
@@ -323,7 +323,11 @@ fn copy_email(app: &Rc<RefCell<AppState>>, show_in_audit: bool) {
             && let Ok(ho) = out.dyn_into::<HtmlElement>()
         {
             ho.set_hidden(false);
-            ho.set_text_content(Some("Copied sahalannabil2525@gmail.com to clipboard."));
+            if let Some(code) = doc_ok.get_element_by_id("self-audit-code") {
+                code.set_text_content(Some("Copied sahalannabil2525@gmail.com to clipboard."));
+            } else {
+                ho.set_text_content(Some("Copied sahalannabil2525@gmail.com to clipboard."));
+            }
         }
         if let Some(btn) = doc_ok.get_element_by_id("copy-email-btn") {
             btn.set_text_content(Some("Email copied"));
@@ -385,8 +389,74 @@ pub fn start_app() -> Result<(), JsValue> {
         odometer_gen: 0,
         was_all_on: false,
         reduce_motion,
-        fine_pointer,
+        motion_paused: reduce_motion,
     }));
+
+    let sync_motion_ui = {
+        let app_c = app.clone();
+        Rc::new(move || {
+            let (doc_c, paused, pet_c) = {
+                let st = app_c.borrow();
+                (st.doc.clone(), st.motion_paused, st.pet.clone())
+            };
+            if let Some(root) = doc_c.document_element() {
+                if paused {
+                    let _ = root.set_attribute("data-motion", "paused");
+                } else {
+                    let _ = root.remove_attribute("data-motion");
+                }
+            }
+            if let Some(btn) = doc_c.get_element_by_id("btn-motion") {
+                btn.set_text_content(Some(if paused {
+                    "Resume motion"
+                } else {
+                    "Pause motion"
+                }));
+                toggle_class(&btn, "is-paused", paused);
+            }
+            if paused {
+                if let Some(body) = doc_c.body() {
+                    let _ = body
+                        .class_list()
+                        .remove_2("reticle-visible", "reticle-locked");
+                }
+                if let Ok(Some(cw)) = doc_c.query_selector(".console-wrap")
+                    && let Ok(cwh) = cw.dyn_into::<HtmlElement>()
+                {
+                    let _ = cwh.style().set_property("--cx", "0deg");
+                    let _ = cwh.style().set_property("--cy", "0deg");
+                }
+                if let Some(ticket) = doc_c
+                    .get_element_by_id("ticket-card")
+                    .and_then(|e| e.dyn_into::<HtmlElement>().ok())
+                {
+                    let _ = ticket.style().set_property("--rx", "0deg");
+                    let _ = ticket.style().set_property("--ry", "0deg");
+                }
+            }
+            if let Some(p) = pet_c {
+                p.set_motion_paused(paused);
+            }
+        })
+    };
+    sync_motion_ui();
+
+    // Motion pause/resume toggle (WCAG 2.2.2 Pause, Stop, Hide)
+    if let Some(mb) = doc.get_element_by_id("btn-motion") {
+        let app_c = app.clone();
+        let sm = sync_motion_ui.clone();
+        let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
+            let next = !app_c.borrow().motion_paused;
+            {
+                let mut st = app_c.borrow_mut();
+                st.motion_paused = next;
+                st.reduce_motion = next;
+            }
+            sm();
+        });
+        let _ = mb.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
+        cb.forget();
+    }
 
     // Calibration ring settles into steady Mint LED after 520ms
     if let Some(ring) = doc.get_element_by_id("calib-ring") {
@@ -472,7 +542,11 @@ pub fn start_app() -> Result<(), JsValue> {
         for i in 0..spots.length() {
             if let Some(el) = spots.item(i).and_then(|n| n.dyn_into::<HtmlElement>().ok()) {
                 let el_c = el.clone();
+                let app_s = app.clone();
                 let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
+                    if app_s.borrow().motion_paused {
+                        return;
+                    }
                     let r = el_c.get_bounding_client_rect();
                     let _ = el_c
                         .style()
@@ -487,46 +561,50 @@ pub fn start_app() -> Result<(), JsValue> {
         }
     }
 
-    // Top 2px scroll progress laser
-    let scroll_tick = Rc::new(RefCell::new(false));
-    let update_scroll = {
-        let win_c = window.clone();
-        let doc_c = doc.clone();
-        let tick_c = scroll_tick.clone();
-        Rc::new(move || {
-            *tick_c.borrow_mut() = false;
-            if let Some(root) = doc_c.document_element()
-                && let Ok(hr) = root.dyn_into::<HtmlElement>()
-            {
-                let sh = f64::from(hr.scroll_height());
-                let ih = win_c
-                    .inner_height()
-                    .ok()
-                    .and_then(|v| v.as_f64())
-                    .unwrap_or(800.0);
-                let sy = win_c.scroll_y().unwrap_or(0.0);
-                let pct = compute_scroll_pct(sy, sh, ih).unwrap_or(0.0);
-                let _ = hr.style().set_property("--scroll-pct", &format!("{pct:.4}"));
-            }
-        })
-    };
-    {
-        let win_c = window.clone();
-        let tick_c = scroll_tick.clone();
-        let us = update_scroll.clone();
-        let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
-            if !*tick_c.borrow() {
-                *tick_c.borrow_mut() = true;
-                let us2 = us.clone();
-                let rcb = Closure::<dyn FnMut()>::new(move || us2());
-                let _ = win_c.request_animation_frame(rcb.as_ref().unchecked_ref());
-                rcb.forget();
-            }
-        });
-        let _ = window.add_event_listener_with_callback("scroll", cb.as_ref().unchecked_ref());
-        cb.forget();
+    // Top 2px scroll progress laser (JS fallback only when CSS animation-timeline: scroll() is unsupported)
+    let supports_scroll_timeline =
+        web_sys::css::supports_with_value("animation-timeline", "scroll()").unwrap_or(false);
+    if !supports_scroll_timeline {
+        let scroll_tick = Rc::new(RefCell::new(false));
+        let update_scroll = {
+            let win_c = window.clone();
+            let doc_c = doc.clone();
+            let tick_c = scroll_tick.clone();
+            Rc::new(move || {
+                *tick_c.borrow_mut() = false;
+                if let Some(root) = doc_c.document_element()
+                    && let Ok(hr) = root.dyn_into::<HtmlElement>()
+                {
+                    let sh = f64::from(hr.scroll_height());
+                    let ih = win_c
+                        .inner_height()
+                        .ok()
+                        .and_then(|v| v.as_f64())
+                        .unwrap_or(800.0);
+                    let sy = win_c.scroll_y().unwrap_or(0.0);
+                    let pct = compute_scroll_pct(sy, sh, ih).unwrap_or(0.0);
+                    let _ = hr.style().set_property("--scroll-pct", &format!("{pct:.4}"));
+                }
+            })
+        };
+        {
+            let win_c = window.clone();
+            let tick_c = scroll_tick.clone();
+            let us = update_scroll.clone();
+            let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
+                if !*tick_c.borrow() {
+                    *tick_c.borrow_mut() = true;
+                    let us2 = us.clone();
+                    let rcb = Closure::<dyn FnMut()>::new(move || us2());
+                    let _ = win_c.request_animation_frame(rcb.as_ref().unchecked_ref());
+                    rcb.forget();
+                }
+            });
+            let _ = window.add_event_listener_with_callback("scroll", cb.as_ref().unchecked_ref());
+            cb.forget();
+        }
+        update_scroll();
     }
-    update_scroll();
 
     // Hardware reticle cursor, magnetic CTAs, and 3D tilt (fine pointer + motion OK)
     if fine_pointer && !reduce_motion {
@@ -576,8 +654,9 @@ pub fn start_app() -> Result<(), JsValue> {
             let win_m = window.clone();
             let f_m = g.clone();
             let run_m = running.clone();
+            let app_r = app.clone();
             let mcb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
-                if e.pointer_type() != "mouse" {
+                if e.pointer_type() != "mouse" || app_r.borrow().motion_paused {
                     return;
                 }
                 if let Some(body) = doc_r.body() {
@@ -620,8 +699,9 @@ pub fn start_app() -> Result<(), JsValue> {
             for i in 0..btns.length() {
                 if let Some(btn) = btns.item(i).and_then(|n| n.dyn_into::<HtmlElement>().ok()) {
                     let bm = btn.clone();
+                    let app_m = app.clone();
                     let mcb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
-                        if e.pointer_type() != "mouse" {
+                        if e.pointer_type() != "mouse" || app_m.borrow().motion_paused {
                             return;
                         }
                         let r = bm.get_bounding_client_rect();
@@ -666,8 +746,9 @@ pub fn start_app() -> Result<(), JsValue> {
         {
             let cbx_c = cbx.clone();
             let cwh_m = cwh.clone();
+            let app_t = app.clone();
             let mcb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
-                if e.pointer_type() != "mouse" {
+                if e.pointer_type() != "mouse" || app_t.borrow().motion_paused {
                     return;
                 }
                 let r = cbx_c.get_bounding_client_rect();
@@ -707,8 +788,9 @@ pub fn start_app() -> Result<(), JsValue> {
             .and_then(|e| e.dyn_into::<HtmlElement>().ok())
         {
             let tm = ticket.clone();
+            let app_tk = app.clone();
             let mcb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
-                if e.pointer_type() != "mouse" {
+                if e.pointer_type() != "mouse" || app_tk.borrow().motion_paused {
                     return;
                 }
                 let r = tm.get_bounding_client_rect();
@@ -750,8 +832,12 @@ pub fn start_app() -> Result<(), JsValue> {
         }
     }
 
-    // Progressive stagger scroll reveal
+    // Progressive stagger scroll reveal (IntersectionObserver fallback only when CSS view-timeline is unsupported)
+    let supports_view_timeline =
+        web_sys::css::supports("(animation-timeline: view()) and (animation-range: entry)")
+            .unwrap_or(false);
     if !reduce_motion
+        && !supports_view_timeline
         && let Ok(nodes) = doc.query_selector_all(".bento-cell, .protocol-step, .ticket")
         && nodes.length() > 0
     {
@@ -819,28 +905,73 @@ pub fn start_app() -> Result<(), JsValue> {
             })
         };
 
+        let has_invoker = doc
+            .get_element_by_id("cmd-open")
+            .map(|el| js_sys::Reflect::has(&el, &JsValue::from_str("commandForElement")).unwrap_or(false))
+            .unwrap_or(false);
+        let has_closedby =
+            js_sys::Reflect::has(&dialog, &JsValue::from_str("closedBy")).unwrap_or(false);
+
         if let Some(ob) = doc.get_element_by_id("cmd-open") {
             let op = open_palette.clone();
-            let cb = Closure::<dyn FnMut(Event)>::new(move |_| op());
+            let app_o = app.clone();
+            let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
+                if !has_invoker {
+                    op();
+                } else {
+                    let st = app_o.borrow();
+                    st.sound.on_palette_open();
+                    if let Some(p) = &st.pet {
+                        p.on_palette_open();
+                    }
+                }
+            });
             let _ = ob.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
             cb.forget();
         }
         if let Some(cb_el) = doc.get_element_by_id("cmd-close") {
             let cp = close_palette.clone();
-            let cb = Closure::<dyn FnMut(Event)>::new(move |_| cp());
-            let _ = cb_el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
-            cb.forget();
-        }
-        {
-            let d = dialog.clone();
-            let cp = close_palette.clone();
-            let cb = Closure::<dyn FnMut(Event)>::new(move |e: Event| {
-                if e.target().as_ref() == Some(d.as_ref()) {
+            let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
+                if !has_invoker {
                     cp();
                 }
             });
-            let _ = dialog.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
+            let _ = cb_el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
             cb.forget();
+        }
+        if !has_closedby {
+            // Light-dismiss fallback requiring both press and release outside dialog bounds
+            let pressed_outside = Rc::new(RefCell::new(false));
+            let is_outside = |e: &PointerEvent, dlg: &HtmlDialogElement| {
+                let r = dlg.get_bounding_client_rect();
+                let x = f64::from(e.client_x());
+                let y = f64::from(e.client_y());
+                x < r.left() || x > r.right() || y < r.top() || y > r.bottom()
+            };
+            {
+                let d = dialog.clone();
+                let po = pressed_outside.clone();
+                let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
+                    *po.borrow_mut() = is_outside(&e, &d);
+                });
+                let _ =
+                    dialog.add_event_listener_with_callback("pointerdown", cb.as_ref().unchecked_ref());
+                cb.forget();
+            }
+            {
+                let d = dialog.clone();
+                let po = pressed_outside.clone();
+                let cp = close_palette.clone();
+                let cb = Closure::<dyn FnMut(PointerEvent)>::new(move |e: PointerEvent| {
+                    if *po.borrow() && is_outside(&e, &d) {
+                        cp();
+                    }
+                    *po.borrow_mut() = false;
+                });
+                let _ =
+                    dialog.add_event_listener_with_callback("pointerup", cb.as_ref().unchecked_ref());
+                cb.forget();
+            }
         }
         {
             let app_c = app.clone();
@@ -880,7 +1011,11 @@ pub fn start_app() -> Result<(), JsValue> {
             let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
                 let _ = ab.class_list().add_1("is-spinning");
                 ao.set_hidden(false);
-                ao.set_text_content(Some("SAMPLING PERFORMANCE ENTRIES..."));
+                if let Some(code) = app_c.borrow().doc.get_element_by_id("self-audit-code") {
+                    code.set_text_content(Some("SAMPLING PERFORMANCE ENTRIES..."));
+                } else {
+                    ao.set_text_content(Some("SAMPLING PERFORMANCE ENTRIES..."));
+                }
                 let (win, doc_c, reduce, sound, pet) = {
                     let st = app_c.borrow();
                     (
@@ -922,8 +1057,14 @@ pub fn start_app() -> Result<(), JsValue> {
                             if let Ok(r) = res.get(i).dyn_into::<PerformanceResourceTiming>() {
                                 total_bytes += r.transfer_size() as f64;
                                 if let Ok(u) = web_sys::Url::new(&r.name()) {
+                                    let proto = u.protocol();
                                     let o = u.origin();
-                                    if !o.is_empty() && o != origin && !o.contains("fonts.") {
+                                    if (proto == "http:" || proto == "https:")
+                                        && !o.is_empty()
+                                        && o != "null"
+                                        && o != origin
+                                        && !o.contains("fonts.")
+                                    {
                                         ext_hosts.insert(o);
                                     }
                                 }
@@ -960,7 +1101,11 @@ pub fn start_app() -> Result<(), JsValue> {
                         ext_hosts.len() as f64,
                         sw_active,
                     ) {
-                        ao2.set_text_content(Some(&text));
+                        if let Some(code) = doc_c.get_element_by_id("self-audit-code") {
+                            code.set_text_content(Some(&text));
+                        } else {
+                            ao2.set_text_content(Some(&text));
+                        }
                     }
                     sound.on_audit();
                     if let Some(p) = &pet {
@@ -1004,17 +1149,22 @@ pub fn start_app() -> Result<(), JsValue> {
             let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
                 let st = app_c.borrow();
                 st.sound.toggle();
+                let msg = if st.sound.is_on() {
+                    "Audio synthesizer: ON (C Lydian)"
+                } else {
+                    "Audio synthesizer: OFF"
+                };
                 if let Some(out) = st
                     .doc
                     .get_element_by_id("self-audit-out")
                     .and_then(|e| e.dyn_into::<HtmlElement>().ok())
                 {
                     out.set_hidden(false);
-                    out.set_text_content(Some(if st.sound.is_on() {
-                        "Audio synthesizer: ON (C Lydian)"
+                    if let Some(code) = st.doc.get_element_by_id("self-audit-code") {
+                        code.set_text_content(Some(msg));
                     } else {
-                        "Audio synthesizer: OFF"
-                    }));
+                        out.set_text_content(Some(msg));
+                    }
                 }
             });
             let _ = el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
@@ -1027,17 +1177,22 @@ pub fn start_app() -> Result<(), JsValue> {
                 let st = app_c.borrow();
                 let next = !st.sound.is_music_on();
                 st.sound.set_music(next);
+                let msg = if next {
+                    "Looping background music: ON (C Lydian)"
+                } else {
+                    "Looping background music: OFF"
+                };
                 if let Some(out) = st
                     .doc
                     .get_element_by_id("self-audit-out")
                     .and_then(|e| e.dyn_into::<HtmlElement>().ok())
                 {
                     out.set_hidden(false);
-                    out.set_text_content(Some(if next {
-                        "Looping background music: ON (C Lydian)"
+                    if let Some(code) = st.doc.get_element_by_id("self-audit-code") {
+                        code.set_text_content(Some(msg));
                     } else {
-                        "Looping background music: OFF"
-                    }));
+                        out.set_text_content(Some(msg));
+                    }
                 }
             });
             let _ = el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
@@ -1050,17 +1205,55 @@ pub fn start_app() -> Result<(), JsValue> {
                 let st = app_c.borrow();
                 let next = !st.sound.is_pad_on();
                 st.sound.set_pad(next);
+                let msg = if next {
+                    "Breathing ambient pad: ON"
+                } else {
+                    "Breathing ambient pad: OFF"
+                };
                 if let Some(out) = st
                     .doc
                     .get_element_by_id("self-audit-out")
                     .and_then(|e| e.dyn_into::<HtmlElement>().ok())
                 {
                     out.set_hidden(false);
-                    out.set_text_content(Some(if next {
-                        "Breathing ambient pad: ON"
+                    if let Some(code) = st.doc.get_element_by_id("self-audit-code") {
+                        code.set_text_content(Some(msg));
                     } else {
-                        "Breathing ambient pad: OFF"
-                    }));
+                        out.set_text_content(Some(msg));
+                    }
+                }
+            });
+            let _ = el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
+            cb.forget();
+        }
+
+        if let Some(el) = doc.get_element_by_id("cmd-motion") {
+            let app_c = app.clone();
+            let sm = sync_motion_ui.clone();
+            let cb = Closure::<dyn FnMut(Event)>::new(move |_| {
+                let next = !app_c.borrow().motion_paused;
+                {
+                    let mut st = app_c.borrow_mut();
+                    st.motion_paused = next;
+                    st.reduce_motion = next;
+                }
+                sm();
+                let msg = if next {
+                    "Decorative motion: PAUSED"
+                } else {
+                    "Decorative motion: ACTIVE"
+                };
+                let doc_m = app_c.borrow().doc.clone();
+                if let Some(out) = doc_m
+                    .get_element_by_id("self-audit-out")
+                    .and_then(|e| e.dyn_into::<HtmlElement>().ok())
+                {
+                    out.set_hidden(false);
+                    if let Some(code) = doc_m.get_element_by_id("self-audit-code") {
+                        code.set_text_content(Some(msg));
+                    } else {
+                        out.set_text_content(Some(msg));
+                    }
                 }
             });
             let _ = el.add_event_listener_with_callback("click", cb.as_ref().unchecked_ref());
@@ -1105,7 +1298,7 @@ pub fn start_app() -> Result<(), JsValue> {
     // Register Service Worker (routing policy verified in sw-logic-rs)
     let sw = window.navigator().service_worker();
     let _ = sw.register("./sw.js");
-    let _ = sw_logic_rs::port::should_delete_cache("old".to_string(), "speedfix-wild7".to_string());
+    let _ = sw_logic_rs::port::should_delete_cache("old".to_string(), "speedfix-wild8".to_string());
 
     // DevTools console banner
     console::log_3(
