@@ -1,0 +1,96 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-22T02:00:18Z",
+  "port": "cb392fb151b58e43",
+  "crate_name": "pet-logic-rs",
+  "unit": "pet-logic.mjs",
+  "language": "TypeScript/JavaScript",
+  "language_id": "ts",
+  "functions": [
+    "clampPetX",
+    "computeFollowTarget",
+    "stepPetMove",
+    "stepArrivalDrop",
+    "stepHopArc",
+    "computeShadow",
+    "stepBallProjectile",
+    "computeHeldPose",
+    "pickPetLine"
+  ],
+  "cases": 1681,
+  "matched": 1681,
+  "accepted": 0,
+  "comparison": "comparison loosened: float tolerance 0.000000001",
+  "speedup": 0.5450415869639281,
+  "bench": [
+    {
+      "fn": "clampPetX",
+      "cases": 227,
+      "original_ns": 39.807121723718765,
+      "rust_ns": 83.49067492760476,
+      "speedup": 0.47678524288174395
+    },
+    {
+      "fn": "computeFollowTarget",
+      "cases": 236,
+      "original_ns": 156.3389705445552,
+      "rust_ns": 208.68351984911834,
+      "speedup": 0.7491677860215836
+    },
+    {
+      "fn": "stepPetMove",
+      "cases": 216,
+      "original_ns": 164.32369484970988,
+      "rust_ns": 238.0168622747651,
+      "speedup": 0.6903867788157618
+    },
+    {
+      "fn": "stepArrivalDrop",
+      "cases": 27,
+      "original_ns": 138.94433978088577,
+      "rust_ns": 208.20459009840386,
+      "speedup": 0.6673452286292845
+    },
+    {
+      "fn": "stepHopArc",
+      "cases": 227,
+      "original_ns": 182.8100608697242,
+      "rust_ns": 226.2974326253653,
+      "speedup": 0.8078309097406584
+    },
+    {
+      "fn": "computeShadow",
+      "cases": 25,
+      "original_ns": 137.34647277971374,
+      "rust_ns": 182.32504100601437,
+      "speedup": 0.7533055910580219
+    },
+    {
+      "fn": "stepBallProjectile",
+      "cases": 263,
+      "original_ns": 181.354406349103,
+      "rust_ns": 317.1871680139022,
+      "speedup": 0.5717583327366961
+    },
+    {
+      "fn": "computeHeldPose",
+      "cases": 243,
+      "original_ns": 143.85024661151897,
+      "rust_ns": 247.92602508800618,
+      "speedup": 0.5802143867730567
+    },
+    {
+      "fn": "pickPetLine",
+      "cases": 217,
+      "original_ns": 52.00383994242165,
+      "rust_ns": 407.011075363722,
+      "speedup": 0.12777008560749573
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "x86_64, 4 cores, Windows",
+  "markdown": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\pet-logic-rs\\report\\REPORT.md",
+  "svg": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\pet-logic-rs\\report\\card.svg"
+}

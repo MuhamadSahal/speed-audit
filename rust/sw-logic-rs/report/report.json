@@ -1,0 +1,40 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-22T02:00:34Z",
+  "port": "c69b965f0d856e24",
+  "crate_name": "sw-logic-rs",
+  "unit": "sw-logic.mjs",
+  "language": "TypeScript/JavaScript",
+  "language_id": "ts",
+  "functions": [
+    "classifySwRequest",
+    "shouldDeleteCache"
+  ],
+  "cases": 523,
+  "matched": 523,
+  "accepted": 0,
+  "comparison": "comparison: exact",
+  "speedup": 0.025789450521152165,
+  "bench": [
+    {
+      "fn": "classifySwRequest",
+      "cases": 290,
+      "original_ns": 20.838870033897315,
+      "rust_ns": 1451.1735728774267,
+      "speedup": 0.014360012078071013
+    },
+    {
+      "fn": "shouldDeleteCache",
+      "cases": 233,
+      "original_ns": 15.699661087463774,
+      "rust_ns": 338.96971986939775,
+      "speedup": 0.04631582164186442
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "x86_64, 4 cores, Windows",
+  "markdown": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\sw-logic-rs\\report\\REPORT.md",
+  "svg": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\sw-logic-rs\\report\\card.svg"
+}

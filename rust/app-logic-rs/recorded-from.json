@@ -1,0 +1,67 @@
+{
+  "unit": "app-logic.mjs",
+  "files": 1,
+  "fingerprint": "36e121cb83dd74d9",
+  "file_sha256": {
+    "app-logic.mjs": "6b200a1b3f62cc6aeac8733a46b8707077d5976ee3b5b0526fea5f8003ce1efb"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": 1e-9,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 1365,
+  "cases_hash": "9915a26ddcc3613d",
+  "coverage": {
+    "lines": 205,
+    "reached": 205,
+    "files": [
+      {
+        "file": "app-logic.mjs",
+        "lines": 205,
+        "reached": 205,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 1365,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "app-logic.mjs"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.12.0",
+    "v8": "13.6.233.17-node.37",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "en-ID"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/app-logic-rs",
+      "--count",
+      "200",
+      "--float-tolerance",
+      "1e-9"
+    ],
+    "cwd": "../.."
+  }
+}

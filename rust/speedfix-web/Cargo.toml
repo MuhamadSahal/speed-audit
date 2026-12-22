@@ -1,0 +1,84 @@
+[package]
+name = "speedfix-web"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "100% Pure Rust/WASM SPEEDFIX // LAB browser application lifted from 5 rust-anything crates"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+core-rs = { path = "../core-rs" }
+app-logic-rs = { path = "../app-logic-rs" }
+pet-logic-rs = { path = "../pet-logic-rs" }
+sound-logic-rs = { path = "../sound-logic-rs" }
+sw-logic-rs = { path = "../sw-logic-rs" }
+wasm-bindgen = "=0.2.130"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+  "AddEventListenerOptions",
+  "AnalyserNode",
+  "AudioBuffer",
+  "AudioBufferSourceNode",
+  "AudioContext",
+  "AudioContextState",
+  "AudioDestinationNode",
+  "AudioNode",
+  "AudioParam",
+  "BaseAudioContext",
+  "BiquadFilterNode",
+  "BiquadFilterType",
+  "CanvasRenderingContext2d",
+  "Clipboard",
+  "ConvolverNode",
+  "CssStyleDeclaration",
+  "Document",
+  "DomRect",
+  "DomTokenList",
+  "DynamicsCompressorNode",
+  "Element",
+  "Event",
+  "EventTarget",
+  "GainNode",
+  "HtmlButtonElement",
+  "HtmlCanvasElement",
+  "HtmlDetailsElement",
+  "HtmlDialogElement",
+  "HtmlElement",
+  "IntersectionObserver",
+  "IntersectionObserverEntry",
+  "IntersectionObserverInit",
+  "KeyboardEvent",
+  "Location",
+  "MediaQueryList",
+  "MouseEvent",
+  "Navigator",
+  "NodeList",
+  "OscillatorNode",
+  "OscillatorType",
+  "Performance",
+  "PerformanceEntry",
+  "PerformanceNavigationTiming",
+  "PerformanceResourceTiming",
+  "PointerEvent",
+  "ServiceWorker",
+  "ServiceWorkerContainer",
+  "Storage",
+  "Url",
+  "VisibilityState",
+  "Window",
+  "console",
+] }
+
+[profile.release]
+lto = true
+opt-level = "z"
+codegen-units = 1
+panic = "abort"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

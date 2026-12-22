@@ -1,0 +1,88 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-22T02:00:29Z",
+  "port": "0281a7dd0ac9ebfe",
+  "crate_name": "sound-logic-rs",
+  "unit": "sound-logic.mjs",
+  "language": "TypeScript/JavaScript",
+  "language_id": "ts",
+  "functions": [
+    "getMusicStep",
+    "getBreakerSynth",
+    "getClickScaleFreq",
+    "getSectionBellFreq",
+    "generateWhiteNoiseChunk",
+    "generateBrownNoiseChunk",
+    "computeEqBars",
+    "getDroneFreq"
+  ],
+  "cases": 857,
+  "matched": 857,
+  "accepted": 0,
+  "comparison": "comparison loosened: float tolerance 0.000000001",
+  "speedup": 0.58648699642078,
+  "bench": [
+    {
+      "fn": "getMusicStep",
+      "cases": 25,
+      "original_ns": 794.2495285359802,
+      "rust_ns": 817.1754851889684,
+      "speedup": 0.9719448795656337
+    },
+    {
+      "fn": "getBreakerSynth",
+      "cases": 43,
+      "original_ns": 143.93337387418185,
+      "rust_ns": 224.91340920336475,
+      "speedup": 0.6399501674177129
+    },
+    {
+      "fn": "getClickScaleFreq",
+      "cases": 25,
+      "original_ns": 52.53697939241108,
+      "rust_ns": 93.54164912773027,
+      "speedup": 0.5616426466960435
+    },
+    {
+      "fn": "getSectionBellFreq",
+      "cases": 25,
+      "original_ns": 62.996653306139784,
+      "rust_ns": 92.87867740961754,
+      "speedup": 0.6782681995815814
+    },
+    {
+      "fn": "generateWhiteNoiseChunk",
+      "cases": 227,
+      "original_ns": 712.0483513980914,
+      "rust_ns": 920.5167704376787,
+      "speedup": 0.7735311015132655
+    },
+    {
+      "fn": "generateBrownNoiseChunk",
+      "cases": 235,
+      "original_ns": 991.257163940473,
+      "rust_ns": 1583.171715573837,
+      "speedup": 0.6261210670891638
+    },
+    {
+      "fn": "computeEqBars",
+      "cases": 252,
+      "original_ns": 187.61741644448955,
+      "rust_ns": 286.6562623604874,
+      "speedup": 0.6545031142858809
+    },
+    {
+      "fn": "getDroneFreq",
+      "cases": 25,
+      "original_ns": 17.887514533583772,
+      "rust_ns": 95.97984427301408,
+      "speedup": 0.1863674052512822
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "x86_64, 4 cores, Windows",
+  "markdown": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\sound-logic-rs\\report\\REPORT.md",
+  "svg": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\sound-logic-rs\\report\\card.svg"
+}

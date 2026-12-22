@@ -1,0 +1,88 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-22T02:00:06Z",
+  "port": "78c0f286ebe63e93",
+  "crate_name": "app-logic-rs",
+  "unit": "app-logic.mjs",
+  "language": "TypeScript/JavaScript",
+  "language_id": "ts",
+  "functions": [
+    "formatPatchDiff",
+    "formatPatchTitle",
+    "formatTabTitle",
+    "computeScrollPct",
+    "computeTilt",
+    "computeMagnetic",
+    "stepReticleLerp",
+    "formatSelfAudit"
+  ],
+  "cases": 1365,
+  "matched": 1365,
+  "accepted": 0,
+  "comparison": "comparison loosened: float tolerance 0.000000001",
+  "speedup": 0.28383354116433335,
+  "bench": [
+    {
+      "fn": "formatPatchDiff",
+      "cases": 16,
+      "original_ns": 172.19505940825798,
+      "rust_ns": 574.114155146282,
+      "speedup": 0.29993174330353056
+    },
+    {
+      "fn": "formatPatchTitle",
+      "cases": 16,
+      "original_ns": 20.24230996566913,
+      "rust_ns": 268.6696685724112,
+      "speedup": 0.07534274364958124
+    },
+    {
+      "fn": "formatTabTitle",
+      "cases": 43,
+      "original_ns": 104.25510398758968,
+      "rust_ns": 688.1522311336824,
+      "speedup": 0.15150005953746123
+    },
+    {
+      "fn": "computeScrollPct",
+      "cases": 226,
+      "original_ns": 33.475503369634076,
+      "rust_ns": 108.7048187204937,
+      "speedup": 0.3079486610037745
+    },
+    {
+      "fn": "computeTilt",
+      "cases": 271,
+      "original_ns": 208.58551365960116,
+      "rust_ns": 295.00576660442863,
+      "speedup": 0.707055716437205
+    },
+    {
+      "fn": "computeMagnetic",
+      "cases": 271,
+      "original_ns": 202.09196396454615,
+      "rust_ns": 250.96868173714057,
+      "speedup": 0.8052477407368825
+    },
+    {
+      "fn": "stepReticleLerp",
+      "cases": 244,
+      "original_ns": 149.762643783093,
+      "rust_ns": 274.82139226106426,
+      "speedup": 0.5449453645181568
+    },
+    {
+      "fn": "formatSelfAudit",
+      "cases": 278,
+      "original_ns": 297.4173553719005,
+      "rust_ns": 2309.6580427965323,
+      "speedup": 0.12877116432863273
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "x86_64, 4 cores, Windows",
+  "markdown": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\app-logic-rs\\report\\REPORT.md",
+  "svg": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\app-logic-rs\\report\\card.svg"
+}

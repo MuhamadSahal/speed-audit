@@ -1,7 +1,7 @@
-const CACHE = "speedfix-wild6";
+const CACHE = "speedfix-wild7";
 const PRECACHE = [
   "./offline.html",
-  "./favicon.svg?v=wild6"
+  "./favicon.svg?v=wild7"
 ];
 
 self.addEventListener("install", (event) => {
@@ -36,7 +36,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.endsWith("/favicon.svg") || url.pathname.endsWith("/offline.html")) {
+  if (
+    url.pathname.endsWith("/favicon.svg") ||
+    url.pathname.endsWith("/offline.html") ||
+    url.pathname.endsWith("/speedfix_web_bg.wasm")
+  ) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request))
     );

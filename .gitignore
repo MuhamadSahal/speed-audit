@@ -3,4 +3,5 @@ rust/*/.rust-anything/
 rust/*/pkg/
 rust/*/index.cjs
 rust/*/*.node
+rust/audit.jsonl
 node_modules/

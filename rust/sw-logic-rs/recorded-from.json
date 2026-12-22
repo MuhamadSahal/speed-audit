@@ -1,0 +1,67 @@
+{
+  "unit": "sw-logic.mjs",
+  "files": 1,
+  "fingerprint": "be29a05de3517745",
+  "file_sha256": {
+    "sw-logic.mjs": "f2f7666436396b8e199a712d7bf3f332c155800d1f4a9197f24a247230ac0812"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 523,
+  "cases_hash": "6dc4582cb50a8db6",
+  "coverage": {
+    "lines": 32,
+    "reached": 32,
+    "files": [
+      {
+        "file": "sw-logic.mjs",
+        "lines": 32,
+        "reached": 32,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 523,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "sw-logic.mjs"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.12.0",
+    "v8": "13.6.233.17-node.37",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "en-ID"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/sw-logic-rs",
+      "--count",
+      "200",
+      "--inputs",
+      "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\brain\\182f41fe-ecb6-4deb-b39d-d42a4a10d52d\\scratch\\sw_inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}
