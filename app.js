@@ -75,9 +75,12 @@
     const t0 = performance.now();
 
     function tick(now) {
-      const p = Math.min((now - t0) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      const val = startMs + delta * eased;
+      const elapsed = now - t0;
+      const p = Math.min(elapsed / duration, 1);
+      const wasmOdo = window.SPEEDFIX_WASM?.computeOdometerMs;
+      const val = wasmOdo
+        ? wasmOdo(startMs, targetMs, elapsed, duration)
+        : startMs + delta * (1 - Math.pow(1 - p, 3));
       currentDisplayMs = val;
       lcpEl.textContent = (val / 1000).toFixed(2) + " s";
       if (p < 1) {
@@ -115,18 +118,42 @@
   }
 
   function updateUI(announce = false) {
-    // Baseline ms subparts summing to 4,600 ms
-    const ttfb = 620 - (state.sw2 ? 40 : 0);
-    const delay = state.sw1 ? 140 : 1420;
-    const load = state.sw1 ? 920 : 1680;
-    const render = state.sw2 ? 160 : 880;
-    const total = ttfb + delay + load + render;
+    // Baseline ms subparts summing to 4,600 ms (Rust/WASM core when ready, JS fallback)
+    const wasmLcp = window.SPEEDFIX_WASM?.computeLcpMetrics;
+    let ttfb;
+    let delay;
+    let load;
+    let render;
+    let total;
+    let isGood;
+    let cls;
+    let inp;
+    let wcag;
+    let shares = null;
+    if (wasmLcp) {
+      const m = wasmLcp(state.sw1, state.sw2, state.sw3, state.sw4);
+      ttfb = m[0];
+      delay = m[1];
+      load = m[2];
+      render = m[3];
+      total = m[4];
+      isGood = m[5] === 1;
+      shares = { ttfb: m[6], delay: m[7], load: m[8], render: m[9] };
+      cls = m[10].toFixed(2);
+      inp = m[11] + " ms";
+      wcag = String(m[12]);
+    } else {
+      ttfb = 620 - (state.sw2 ? 40 : 0);
+      delay = state.sw1 ? 140 : 1420;
+      load = state.sw1 ? 920 : 1680;
+      render = state.sw2 ? 160 : 880;
+      total = ttfb + delay + load + render;
+      isGood = total <= 2500;
+      cls = state.sw3 ? "0.01" : "0.19";
+      inp = state.sw2 ? "110 ms" : "260 ms";
+      wcag = state.sw4 ? "0" : "7";
+    }
     const totalSec = (total / 1000).toFixed(2);
-    const isGood = total <= 2500;
-
-    const cls = state.sw3 ? "0.01" : "0.19";
-    const inp = state.sw2 ? "110 ms" : "260 ms";
-    const wcag = state.sw4 ? "0" : "7";
 
     breakers.forEach((btn) => {
       const on = Boolean(state[btn.dataset.sw]);
@@ -187,7 +214,7 @@
       if (!el) return;
       const meta = el.querySelector(".scope-meta");
       const fill = el.querySelector(".scope-fill");
-      const share = Math.round((r.ms / total) * 100);
+      const share = shares ? shares[r.id] : Math.round((r.ms / total) * 100);
       if (meta) meta.textContent = r.ms + " ms · " + share + "%";
       if (fill) {
         fill.style.marginInlineStart = (r.offset / maxMs) * 100 + "%";
@@ -498,6 +525,7 @@
           "Scripts:            " + scripts + " (deferred, 0 inline)\n" +
           "3rd-Party Trackers: " + extHosts.size + "\n" +
           "Service Worker:     " + (navigator.serviceWorker?.controller ? "ACTIVE" : "REGISTERED") + "\n" +
+          "Rust/WASM Core:     " + (window.SPEEDFIX_WASM ? "ACTIVE (rust-anything verified)" : "JS FALLBACK") + "\n" +
           "Status:             VERIFIED CLEAN";
         emit("audit");
       }, reduceMotion ? 0 : 300);
@@ -611,6 +639,11 @@
   } catch {
     // Console unavailable
   }
+
+  // Refresh readout cleanly once Rust/WASM finishes booting
+  document.addEventListener("speedfix:wasm-ready", () => {
+    updateUI(false);
+  });
 
   // Initial render
   updateUI(false);

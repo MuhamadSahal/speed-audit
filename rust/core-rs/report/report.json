@@ -1,0 +1,64 @@
+{
+  "schema": "rust-anything/report@1",
+  "at": "2026-12-22T01:41:36Z",
+  "port": "10b73779cc3b198c",
+  "crate_name": "core-rs",
+  "unit": "core.mjs",
+  "language": "TypeScript/JavaScript",
+  "language_id": "ts",
+  "functions": [
+    "computeLcpMetrics",
+    "computeOdometerMs",
+    "stepPetFall",
+    "composeByteSprite",
+    "generateReverbChunk"
+  ],
+  "cases": 995,
+  "matched": 995,
+  "accepted": 0,
+  "comparison": "comparison loosened: float tolerance 0.000000001",
+  "speedup": 0.8378317792538637,
+  "bench": [
+    {
+      "fn": "computeLcpMetrics",
+      "cases": 16,
+      "original_ns": 747.7398386132697,
+      "rust_ns": 983.9853589420652,
+      "speedup": 0.7599095167607011
+    },
+    {
+      "fn": "computeOdometerMs",
+      "cases": 236,
+      "original_ns": 43.3467142432352,
+      "rust_ns": 85.52839312318366,
+      "speedup": 0.5068108105433992
+    },
+    {
+      "fn": "stepPetFall",
+      "cases": 262,
+      "original_ns": 227.47727882372732,
+      "rust_ns": 339.63319388226364,
+      "speedup": 0.6697733994239209
+    },
+    {
+      "fn": "composeByteSprite",
+      "cases": 236,
+      "original_ns": 2001.616151545363,
+      "rust_ns": 794.0967593474257,
+      "speedup": 2.520619972294377
+    },
+    {
+      "fn": "generateReverbChunk",
+      "cases": 245,
+      "original_ns": 1975.6945676821458,
+      "rust_ns": 3111.5635912159546,
+      "speedup": 0.6349523349802639
+    }
+  ],
+  "fallback_cases": 0,
+  "enabled": false,
+  "end_state": null,
+  "machine": "x86_64, 4 cores, Windows",
+  "markdown": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\core-rs\\report\\REPORT.md",
+  "svg": "C:\\Users\\Sahal Annabil\\.gemini\\antigravity\\scratch\\first-100-sprint\\audit-service\\offer-page\\rust\\core-rs\\report\\card.svg"
+}

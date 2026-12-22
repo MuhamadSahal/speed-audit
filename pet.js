@@ -106,11 +106,30 @@
   const frameState = { eyes: "open", mouth: "closed", tail: "none", legs: "A" };
 
   function draw() {
-    const key = `${frameState.eyes}|${frameState.mouth}|${frameState.tail}|${frameState.legs}`;
+    const key = `${frameState.eyes}|${frameState.mouth}|${frameState.tail}|${frameState.legs}|${window.SPEEDFIX_WASM ? "w" : "j"}`;
     if (key === lastFrameKey) return;
     lastFrameKey = key;
-    const rows = buildFrame(frameState);
     ctx2d.clearRect(0, 0, 16, 16);
+
+    const wasmSprite = window.SPEEDFIX_WASM?.composeByteSprite;
+    if (wasmSprite) {
+      const eyesMode = frameState.eyes === "blink" ? 1 : (frameState.eyes === "happy" ? 2 : 0);
+      const mouthMode = frameState.mouth === "tongue" ? 1 : 0;
+      const tailMode = frameState.tail === "A" ? 1 : (frameState.tail === "B" ? 2 : 0);
+      const legsMode = frameState.legs === "B" ? 1 : 0;
+      const flat = wasmSprite(eyesMode, mouthMode, tailMode, legsMode);
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          const color = PALETTE[flat[y * 16 + x]];
+          if (!color) continue;
+          ctx2d.fillStyle = color;
+          ctx2d.fillRect(x, y, 1, 1);
+        }
+      }
+      return;
+    }
+
+    const rows = buildFrame(frameState);
     for (let y = 0; y < 16; y++) {
       const row = rows[y];
       for (let x = 0; x < 16; x++) {
@@ -670,6 +689,33 @@
         fallRaf = 0;
         if (state !== "hidden") setState("idle");
         applyTransform();
+        return;
+      }
+
+      const wasmFall = window.SPEEDFIX_WASM?.stepPetFall;
+      if (wasmFall) {
+        const res = wasmFall(lift, vy, x, vx, 8, window.innerWidth - petWidth() - 8, gravity);
+        lift = res[0];
+        vy = res[1];
+        x = res[2];
+        vx = res[3];
+        dangle = res[4];
+        const now = performance.now();
+        if (now - lastFlail >= 75) {
+          lastFlail = now;
+          frameState.legs = frameState.legs === "A" ? "B" : "A";
+          draw();
+        }
+        if (res[5] === 1) {
+          lift = 0;
+          dangle = 0;
+          fallRaf = 0;
+          petBtn.classList.remove("is-falling");
+          handleGroundHit(vy);
+          return;
+        }
+        applyTransform();
+        fallRaf = requestAnimationFrame(stepFall);
         return;
       }
 

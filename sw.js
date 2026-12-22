@@ -1,7 +1,7 @@
-const CACHE = "speedfix-wild5";
+const CACHE = "speedfix-wild6";
 const PRECACHE = [
   "./offline.html",
-  "./favicon.svg?v=wild5"
+  "./favicon.svg?v=wild6"
 ];
 
 self.addEventListener("install", (event) => {

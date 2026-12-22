@@ -1,0 +1,6 @@
+rust/*/target/
+rust/*/.rust-anything/
+rust/*/pkg/
+rust/*/index.cjs
+rust/*/*.node
+node_modules/

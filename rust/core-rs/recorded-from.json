@@ -1,0 +1,67 @@
+{
+  "unit": "core.mjs",
+  "files": 1,
+  "fingerprint": "fa6d57354ba63df4",
+  "file_sha256": {
+    "core.mjs": "9ee6c327f159c20e406ffe3bcd7892fd967632f3442fca8d08045469f59a12da"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": 1e-9,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": null
+  },
+  "cases": 995,
+  "cases_hash": "b5cedeb0f33c2311",
+  "coverage": {
+    "lines": 204,
+    "reached": 204,
+    "files": [
+      {
+        "file": "core.mjs",
+        "lines": 204,
+        "reached": 204,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 995,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "core.mjs"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v24.12.0",
+    "v8": "13.6.233.17-node.37",
+    "icu": "77.1",
+    "unicode": "16.0",
+    "tz": "2025b",
+    "cldr": "47.0",
+    "intl_locale": "en-ID"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/core-rs",
+      "--count",
+      "200",
+      "--float-tolerance",
+      "1e-9"
+    ],
+    "cwd": "../.."
+  }
+}

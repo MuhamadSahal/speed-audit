@@ -146,11 +146,21 @@
   function buildImpulse(ac) {
     const len = Math.floor(ac.sampleRate * 1.8);
     const buf = ac.createBuffer(2, len, ac.sampleRate);
+    const wasmGen = window.SPEEDFIX_WASM?.generateReverbChunk;
     for (let ch = 0; ch < 2; ch++) {
       const data = buf.getChannelData(ch);
-      for (let i = 0; i < len; i++) {
-        const decay = Math.pow(1 - i / len, 2.5);
-        data[i] = (Math.random() * 2 - 1) * decay;
+      if (wasmGen) {
+        const seed = ch === 0 ? 133701 : 420697;
+        for (let off = 0; off < len; off += 512) {
+          const count = Math.min(512, len - off);
+          const chunk = wasmGen(off, count, len, seed, 2.5);
+          data.set(chunk, off);
+        }
+      } else {
+        for (let i = 0; i < len; i++) {
+          const decay = Math.pow(1 - i / len, 2.5);
+          data[i] = (Math.random() * 2 - 1) * decay;
+        }
       }
     }
     return buf;
